@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" x-data="{
+<html lang="fr" x-data="{
   dark: localStorage.getItem('theme')==='dark'||(!localStorage.getItem('theme')&&window.matchMedia('(prefers-color-scheme: dark)').matches),
   scrolled: false,
   mobileMenu: false,
@@ -16,9 +16,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <meta name="description" content="Le Brain ET — case study by KOUMAI Abdel-Aziz. Contribution en developpement et surtout sur le deploiement, l'infrastructure et la stabilisation."/>
   <meta name="author" content="KOUMAI Abdel-Aziz"/>
-  <meta property="og:title" content="Le Brain ET · Case Study by KOUMAI Abdel-Aziz"/>
+  <meta property="og:title" content="Le Brain ET · Étude de cas par KOUMAI Abdel-Aziz"/>
   <meta property="og:type" content="article"/>
-  <title>Le Brain ET · Case Study — KOUMAI Abdel-Aziz</title>
+  <title>Le Brain ET · Étude de cas — KOUMAI Abdel-Aziz</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -104,8 +104,8 @@
       </a>
       <ul class="hidden md:flex items-center gap-8 text-sm font-medium" role="list">
         <li><a href="index.html#services" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Services</a></li>
-        <li><a href="projects.html" class="nav-link text-accent font-medium">Work</a></li>
-        <li><a href="index.html#about" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">About</a></li>
+        <li><a href="projects.html" class="nav-link text-accent font-medium">Projets</a></li>
+        <li><a href="index.html#about" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">À propos</a></li>
         <li><a href="blog.html" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Blog</a></li>
         <li><a href="index.html#contact" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Contact</a></li>
       </ul>
@@ -116,7 +116,7 @@
           <svg x-show="!dark" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
           <svg x-show="dark" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
         </button>
-        <a href="index.html#contact" class="hidden md:inline-flex items-center gap-2 btn-primary bg-accent text-white text-sm font-medium px-5 py-2 rounded-full hover:bg-accent-light transition-colors">Hire me →</a>
+        <a href="index.html#contact" class="hidden md:inline-flex items-center gap-2 btn-primary bg-accent text-white text-sm font-medium px-5 py-2 rounded-full hover:bg-accent-light transition-colors">Contactez-moi →</a>
         <button @click="mobileMenu=!mobileMenu" class="md:hidden w-9 h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800" aria-label="Toggle menu">
           <svg x-show="!mobileMenu" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
           <svg x-show="mobileMenu" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -129,8 +129,8 @@
       class="md:hidden bg-white dark:bg-zinc-950 border-t border-zinc-100 dark:border-zinc-900">
       <ul class="flex flex-col px-6 py-4 gap-4 text-sm font-medium" role="list">
         <li><a href="index.html#services" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">Services</a></li>
-        <li><a href="projects.html" @click="mobileMenu=false" class="block text-accent font-medium">Work</a></li>
-        <li><a href="index.html#about" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">About</a></li>
+        <li><a href="projects.html" @click="mobileMenu=false" class="block text-accent font-medium">Projets</a></li>
+        <li><a href="index.html#about" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">À propos</a></li>
         <li><a href="blog.html" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">Blog</a></li>
         <li><a href="index.html#contact" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">Contact</a></li>
       </ul>
@@ -146,14 +146,14 @@
         <!-- Back link -->
         <a href="projects.html" class="inline-flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400 hover:text-accent transition-colors mb-8">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18"/></svg>
-          Back to projects
+          Retour aux projets
         </a>
 
         <!-- Tags + date -->
         <div class="flex flex-wrap items-center gap-3 mb-6">
-          <span class="text-xs bg-orange-50 dark:bg-zinc-800 text-accent border border-orange-200 dark:border-zinc-700 px-2.5 py-1 rounded-full">Platform</span>
+          <span class="text-xs bg-orange-50 dark:bg-zinc-800 text-accent border border-orange-200 dark:border-zinc-700 px-2.5 py-1 rounded-full">Plateforme</span>
           <span class="text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">DevOps</span>
-          <span class="text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Deployment</span>
+          <span class="text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Déploiement</span>
           <span class="text-xs text-zinc-400 ml-1">2025</span>
         </div>
 
@@ -172,16 +172,16 @@
             <p class="font-medium text-zinc-900 dark:text-white text-sm">Le Brain ET</p>
           </div>
           <div>
-            <p class="text-xs text-zinc-400 uppercase tracking-widest mb-1">Role</p>
-            <p class="font-medium text-zinc-900 dark:text-white text-sm">Full Stack &amp; DevOps Contributor</p>
+            <p class="text-xs text-zinc-400 uppercase tracking-widest mb-1">Rôle</p>
+            <p class="font-medium text-zinc-900 dark:text-white text-sm">Contributeur Full Stack &amp; DevOps</p>
           </div>
           <div>
             <p class="text-xs text-zinc-400 uppercase tracking-widest mb-1">Timeline</p>
             <p class="font-medium text-zinc-900 dark:text-white text-sm">2025</p>
           </div>
           <div>
-            <p class="text-xs text-zinc-400 uppercase tracking-widest mb-1">Deliverables</p>
-            <p class="font-medium text-zinc-900 dark:text-white text-sm">Development, CI/CD, Deployment</p>
+            <p class="text-xs text-zinc-400 uppercase tracking-widest mb-1">Livrables</p>
+            <p class="font-medium text-zinc-900 dark:text-white text-sm">Développement, CI/CD, Déploiement</p>
           </div>
         </div>
       </header>
@@ -391,7 +391,7 @@
         <p>If I were to do it again, I'd push harder for a longer discovery phase. Six weeks is tight for a full dashboard redesign, and we had to make some navigation decisions based on incomplete card-sort data. The results held up, but another round of testing before hi-fi would have given me more confidence on a few borderline calls.</p>
 
         <hr/>
-        <p><em>Interested in a similar engagement? <a href="index.html#contact">Get in touch</a> for Full Stack and DevOps collaboration.</em></p>
+        <p><em>Intéressé par une mission similaire ? <a href="index.html#contact">Contactez-moi</a> pour une collaboration Full Stack &amp; DevOps.</em></p>
 
       </div>
     </article>
@@ -400,8 +400,8 @@
     <section class="bg-zinc-50 dark:bg-zinc-900/50 py-16">
       <div class="max-w-6xl mx-auto px-6">
         <div class="flex items-center justify-between mb-8">
-          <h2 class="font-display font-bold text-2xl text-zinc-900 dark:text-white">More projects</h2>
-          <a href="projects.html" class="text-sm font-medium text-accent nav-link hidden md:block">View all →</a>
+          <h2 class="font-display font-bold text-2xl text-zinc-900 dark:text-white">Autres projets</h2>
+          <a href="projects.html" class="text-sm font-medium text-accent nav-link hidden md:block">Voir tous les projets →</a>
         </div>
         <div class="grid md:grid-cols-3 gap-6">
 
@@ -416,7 +416,7 @@
               <a href="https://nexchang.com" target="_blank" rel="noopener noreferrer">
                 <h3 class="font-display font-bold text-base text-zinc-900 dark:text-white mb-2 group-hover:text-accent transition-colors">Nexchang</h3>
               </a>
-              <a href="https://nexchang.com" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-accent nav-link">View project →</a>
+              <a href="https://nexchang.com" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-accent nav-link">Voir le projet →</a>
             </div>
           </article>
 
@@ -431,7 +431,7 @@
               <a href="https://meetral.com" target="_blank" rel="noopener noreferrer">
                 <h3 class="font-display font-bold text-base text-zinc-900 dark:text-white mb-2 group-hover:text-accent transition-colors">Meetral</h3>
               </a>
-              <a href="https://meetral.com" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-accent nav-link">View project →</a>
+              <a href="https://meetral.com" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-accent nav-link">Voir le projet →</a>
             </div>
           </article>
 
@@ -446,13 +446,13 @@
               <a href="https://ekr-agrovision.com" target="_blank" rel="noopener noreferrer">
                 <h3 class="font-display font-bold text-base text-zinc-900 dark:text-white mb-2 group-hover:text-accent transition-colors">EKR AgroVision</h3>
               </a>
-              <a href="https://ekr-agrovision.com" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-accent nav-link">View project →</a>
+              <a href="https://ekr-agrovision.com" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-accent nav-link">Voir le projet →</a>
             </div>
           </article>
 
         </div>
         <div class="text-center mt-8 md:hidden">
-          <a href="projects.html" class="text-sm font-medium text-accent">View all projects →</a>
+          <a href="projects.html" class="text-sm font-medium text-accent">Voir tous les projets →</a>
         </div>
       </div>
     </section>
@@ -464,11 +464,11 @@
           <div class="absolute top-0 right-0 w-64 h-64 bg-accent/20 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
           <div class="absolute bottom-0 left-0 w-40 h-40 bg-accent/10 rounded-full blur-2xl pointer-events-none" aria-hidden="true"></div>
           <div class="relative z-10">
-            <p class="text-xs font-medium text-accent tracking-widest uppercase mb-4">Ready to start?</p>
-            <h2 class="font-display font-bold text-3xl md:text-4xl text-white mb-4">Got a similar project?</h2>
-            <p class="text-zinc-400 max-w-md mx-auto mb-8">I'm available for new projects. Tell me about what you're building and let's see if we're a good fit.</p>
+            <p class="text-xs font-medium text-accent tracking-widest uppercase mb-4">Prêt à commencer ?</p>
+            <h2 class="font-display font-bold text-3xl md:text-4xl text-white mb-4">Un projet similaire ?</h2>
+            <p class="text-zinc-400 max-w-md mx-auto mb-8">Je suis disponible pour de nouveaux projets. Parlez-moi de ce que vous construisez et voyons si nous sommes compatibles.</p>
             <a href="index.html#contact" class="inline-flex items-center gap-2 btn-primary bg-accent text-white font-medium px-8 py-3.5 rounded-full hover:bg-accent-light transition-colors">
-              Start a project →
+              Démarrer un projet →
             </a>
           </div>
         </div>
@@ -479,8 +479,8 @@
 
   <footer class="border-t border-zinc-100 dark:border-zinc-900">
     <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <p class="text-sm text-zinc-400">© <span id="year"></span> KOUMAI Abdel-Aziz. All rights reserved.</p>
-      <p class="text-xs text-zinc-500">Built with <a href="https://tailwindcss.com" class="hover:text-zinc-900 dark:hover:text-white transition-colors" rel="noopener noreferrer" target="_blank">Tailwind CSS</a> &amp; <a href="https://alpinejs.dev" class="hover:text-zinc-900 dark:hover:text-white transition-colors" rel="noopener noreferrer" target="_blank">Alpine.js</a></p>
+      <p class="text-sm text-zinc-400">© <span id="year"></span> KOUMAI Abdel-Aziz. Tous droits réservés.</p>
+      <p class="text-xs text-zinc-500">Conçu avec <a href="https://tailwindcss.com" class="hover:text-zinc-900 dark:hover:text-white transition-colors" rel="noopener noreferrer" target="_blank">Tailwind CSS</a> &amp; <a href="https://alpinejs.dev" class="hover:text-zinc-900 dark:hover:text-white transition-colors" rel="noopener noreferrer" target="_blank">Alpine.js</a></p>
     </div>
   </footer>
 

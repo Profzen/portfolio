@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" x-data="{ dark: localStorage.getItem('theme')==='dark'||(!localStorage.getItem('theme')&&window.matchMedia('(prefers-color-scheme: dark)').matches), scrolled:false, mobileMenu:false, progress:0 }" :class="{'dark':dark}" x-init="$watch('dark',v=>localStorage.setItem('theme',v?'dark':'light'));window.addEventListener('scroll',()=>{scrolled=window.scrollY>20;progress=Math.min(100,Math.round((window.scrollY/(document.body.scrollHeight-window.innerHeight))*100));},{passive:true})" class="scroll-smooth">
+<html lang="fr" x-data="{ dark: localStorage.getItem('theme')==='dark'||(!localStorage.getItem('theme')&&window.matchMedia('(prefers-color-scheme: dark)').matches), scrolled:false, mobileMenu:false, progress:0 }" :class="{'dark':dark}" x-init="$watch('dark',v=>localStorage.setItem('theme',v?'dark':'light'));window.addEventListener('scroll',()=>{scrolled=window.scrollY>20;progress=Math.min(100,Math.round((window.scrollY/(document.body.scrollHeight-window.innerHeight))*100));},{passive:true})" class="scroll-smooth">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="Why I ditched heavy CSS frameworks for Tailwind — thoughts by KOUMAI Abdel-Aziz"/>
+  <meta name="description" content="Pourquoi j'ai abandonné les frameworks CSS lourds pour Tailwind — réflexions par KOUMAI Abdel-Aziz"/>
   <meta name="author" content="KOUMAI Abdel-Aziz"/>
-  <meta property="og:title" content="Why I ditched heavy CSS frameworks for Tailwind — KOUMAI Abdel-Aziz"/>
+  <meta property="og:title" content="Pourquoi j'ai abandonné les frameworks CSS lourds pour Tailwind — KOUMAI Abdel-Aziz"/>
   <meta property="og:type" content="article"/>
-  <title>Why I ditched heavy CSS frameworks for Tailwind — KOUMAI Abdel-Aziz</title>
+  <title>Pourquoi j'ai abandonné les frameworks CSS lourds pour Tailwind — KOUMAI Abdel-Aziz</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -75,8 +75,8 @@
       </a>
       <ul class="hidden md:flex items-center gap-8 text-sm font-medium" role="list">
         <li><a href="index.html#services" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Services</a></li>
-        <li><a href="projects.html" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Work</a></li>
-        <li><a href="index.html#about" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">About</a></li>
+        <li><a href="projects.html" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Projets</a></li>
+        <li><a href="index.html#about" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">À propos</a></li>
         <li><a href="blog.html" class="nav-link text-accent font-medium">Blog</a></li>
         <li><a href="index.html#contact" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Contact</a></li>
       </ul>
@@ -85,7 +85,7 @@
           <svg x-show="!dark" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
           <svg x-show="dark" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
         </button>
-        <a href="index.html#contact" class="hidden md:inline-flex items-center gap-2 btn-primary bg-accent text-white text-sm font-medium px-5 py-2 rounded-full hover:bg-accent-light transition-colors">Hire me →</a>
+        <a href="index.html#contact" class="hidden md:inline-flex items-center gap-2 btn-primary bg-accent text-white text-sm font-medium px-5 py-2 rounded-full hover:bg-accent-light transition-colors">Contactez-moi →</a>
         <button @click="mobileMenu=!mobileMenu" class="md:hidden w-9 h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800" aria-label="Toggle menu">
           <svg x-show="!mobileMenu" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
           <svg x-show="mobileMenu" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -95,8 +95,8 @@
     <div x-show="mobileMenu" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-2" class="md:hidden bg-white dark:bg-zinc-950 border-t border-zinc-100 dark:border-zinc-900">
       <ul class="flex flex-col px-6 py-4 gap-4 text-sm font-medium" role="list">
         <li><a href="index.html#services" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">Services</a></li>
-        <li><a href="projects.html" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">Work</a></li>
-        <li><a href="index.html#about" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">About</a></li>
+        <li><a href="projects.html" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">Projets</a></li>
+        <li><a href="index.html#about" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">À propos</a></li>
         <li><a href="blog.html" class="block text-accent font-medium">Blog</a></li>
         <li><a href="index.html#contact" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">Contact</a></li>
       </ul>
@@ -152,48 +152,48 @@
       <!-- Article content -->
       <div class="max-w-3xl mx-auto px-6 pb-16 prose-article">
 
-        <h2>The problem with traditional CSS frameworks</h2>
-        <p>I spent three years building projects with Bootstrap and Bulma. They're great frameworks — I won't pretend otherwise. But the longer I used them, the more I found myself fighting the system rather than working with it.</p>
-        <p>Every new project started the same way: import the framework, immediately override half of it, write a mountain of custom CSS to undo the defaults, then spend 40% of dev time debugging specificity issues. The final CSS bundle was usually 80–120kb, of which maybe 15% was actually used.</p>
+        <h2>Le problème des frameworks CSS traditionnels</h2>
+        <p>J'ai passé trois ans à construire des projets avec Bootstrap et Bulma. Ce sont d'excellents frameworks — je ne dirai pas le contraire. Mais plus je les utilisais, plus je me retrouvais à lutter contre le système plutôt qu'à travailler avec lui.</p>
+        <p>Chaque nouveau projet commençait de la même façon : importer le framework, surcharger immédiatement la moitié des règles, écrire une montagne de CSS personnalisé pour annuler les valeurs par défaut, puis passer 40 % du temps de développement à déboguer des problèmes de spécificité. Le bundle CSS final faisait généralement 80–120ko, dont peut-être 15 % seulement était réellement utilisé.</p>
 
         <blockquote>
-          <p>"The moment you start writing <code>!important</code> to override a framework's defaults, something has gone fundamentally wrong."</p>
+          <p>« Le moment où vous commencez à écrire <code>!important</code> pour surcharger les valeurs par défaut d'un framework, quelque chose a fondamentalement mal tourné. »</p>
         </blockquote>
 
-        <h2>What made me give Tailwind a proper shot</h2>
-        <p>I'd dismissed Tailwind for a long time. The utility-class approach looked messy in the HTML, and I was convinced it would make templates unreadable. Then a client asked me to maintain an existing Tailwind project, and I had no choice.</p>
-        <p>Two weeks in, I was converted. Here's what changed my mind:</p>
+        <h2>Pourquoi j'ai vraiment essayé Tailwind</h2>
+        <p>J'avais longtemps écarté Tailwind. L'approche par classes utilitaires semblait désordonnée dans le HTML, et je pensais que ça rendrait les templates illisibles. Puis un client m'a demandé de maintenir un projet Tailwind existant, et je n'avais pas le choix.</p>
+        <p>Deux semaines plus tard, j'étais convaincu. Voici ce qui m'a fait changer d'avis :</p>
         <ul>
-          <li><strong>No context switching.</strong> I stopped bouncing between HTML and CSS files. Everything is right there in the markup.</li>
-          <li><strong>Zero specificity wars.</strong> Utility classes are all single-level selectors. You never fight the cascade.</li>
-          <li><strong>Tiny final bundles.</strong> PurgeCSS (now built in) means production builds are typically 5–15kb. My average went from 110kb to 8kb.</li>
-          <li><strong>The design system is the config.</strong> Spacing, colours, typography — all centralised in <code>tailwind.config.js</code>.</li>
+          <li><strong>Plus de va-et-vient.</strong> J'ai arrêté de jongler entre les fichiers HTML et CSS. Tout est directement dans le markup.</li>
+          <li><strong>Fin des guerres de spécificité.</strong> Les classes utilitaires sont des sélecteurs simples. On ne se bat plus contre la cascade.</li>
+          <li><strong>Bundles finaux très légers.</strong> La purge intégrée réduit les builds de production à 5–15ko. Mon ticket moyen est passé de 110ko à 8ko.</li>
+          <li><strong>Le design system, c'est la configuration.</strong> Espacements, couleurs, typographie — tout est centralisé dans <code>tailwind.config.js</code>.</li>
         </ul>
 
-        <h2>The real-world performance impact</h2>
-        <p>I rebuilt a client's marketing site using Tailwind CSS + Alpine.js, replacing their WordPress + Bootstrap 4 stack. The results after one month were hard to argue with:</p>
+        <h2>Impact réel sur les performances</h2>
+        <p>J'ai reconstruit le site marketing d'un client avec Tailwind CSS + Alpine.js, remplaçant une stack WordPress + Bootstrap 4. Les résultats après un mois étaient parlants :</p>
         <ul>
-          <li>Lighthouse performance score: <strong>47 → 96</strong></li>
-          <li>CSS bundle: <strong>118kb → 7kb</strong></li>
-          <li>Time to first contentful paint: <strong>3.8s → 0.9s</strong></li>
-          <li>Bounce rate: <strong>-22%</strong></li>
+          <li>Score Lighthouse : <strong>47 → 96</strong></li>
+          <li>Bundle CSS : <strong>118ko → 7ko</strong></li>
+          <li>First Contentful Paint : <strong>3,8s → 0,9s</strong></li>
+          <li>Taux de rebond : <strong>-22%</strong></li>
         </ul>
 
-        <h2>What I still miss from traditional frameworks</h2>
-        <p>It's not all perfect. A few things I still reach for plugins or custom components to replace:</p>
+        <h2>Ce qui me manque encore des frameworks traditionnels</h2>
+        <p>Tout n'est pas parfait. Il y a encore quelques cas où j'utilise des plugins ou des composants personnalisés :</p>
         <ul>
-          <li>Pre-built complex components like modals, dropdowns, and datepickers</li>
-          <li>Form validation styling (though Alpine.js handles the logic side well)</li>
-          <li>Opinionated grid systems — Tailwind's grid is powerful but verbose for complex layouts</li>
+          <li>Composants complexes préconstruits comme les modales, dropdowns et datepickers</li>
+          <li>Styles de validation de formulaires (même si Alpine.js gère bien la logique)</li>
+          <li>Systèmes de grille opinionés — la grille de Tailwind est puissante mais verbeuse pour des mises en page complexes</li>
         </ul>
-        <p>The ecosystem has largely caught up here. Headless UI, Flowbite, and Preline cover most of the gaps. And Alpine.js handles the interactivity layer beautifully without adding weight.</p>
+        <p>L'écosystème a largement rattrapé son retard : Headless UI, Flowbite ou Preline comblent la plupart des lacunes. Alpine.js gère la couche d'interactivité sans alourdir le site.</p>
 
-        <h2>My recommendation</h2>
-        <p>If you're building anything custom — a SaaS product, a portfolio, a landing page — Tailwind is the right tool. The initial learning curve is about a week. After that, you'll ship faster than you ever did before.</p>
-        <p>If you need a WordPress theme or a simple brochure site with minimal custom styling, Bootstrap is still perfectly fine. Use the right tool for the job.</p>
+        <h2>Ma recommandation</h2>
+        <p>Si vous construisez quelque chose de sur-mesure — un SaaS, un portfolio ou une landing page — Tailwind est l'outil adapté. La courbe d'apprentissage initiale est d'environ une semaine. Après cela, vous livrerez plus rapidement qu'avant.</p>
+        <p>Si vous avez besoin d'un thème WordPress ou d'un simple site vitrine avec peu de styles personnalisés, Bootstrap reste parfaitement adapté. Choisissez l'outil selon le besoin.</p>
 
         <hr/>
-        <p><em>If this was helpful, share it with someone building and shipping web products.</em></p>
+        <p><em>Si cet article vous a été utile, partagez-le avec quelqu'un qui construit et publie des produits web.</em></p>
 
       </div>
     </article>
