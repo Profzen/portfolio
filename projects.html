@@ -74,7 +74,7 @@
       <div class="max-w-6xl mx-auto px-6 relative z-10">
         <p class="reveal text-xs font-medium text-accent tracking-widest uppercase mb-3">Portfolio</p>
         <h1 class="reveal font-display font-bold text-5xl md:text-6xl text-zinc-900 dark:text-white leading-tight mb-4">All Projects</h1>
-        <p class="reveal text-lg text-zinc-500 dark:text-zinc-400 max-w-xl leading-relaxed mb-8">A complete look at my work across UI/UX design, frontend development and landing pages.</p>
+        <p class="reveal text-lg text-zinc-500 dark:text-zinc-400 max-w-xl leading-relaxed mb-8">Apercu des projets sur lesquels j'ai contribue en developpement, deploiement et operations DevOps.</p>
         <div class="reveal flex flex-wrap gap-2">
           <template x-for="f in filterOptions" :key="f.value">
             <button
@@ -170,23 +170,22 @@
         filter: 'all',
 
         filterOptions: [
-          { value: 'all',       label: 'All (9)' },
-          { value: 'saas',      label: 'SaaS' },
-          { value: 'landing',   label: 'Landing page' },
-          { value: 'agency',    label: 'Agency' },
-          { value: 'ecommerce', label: 'E-commerce' },
+          { value: 'all',       label: 'All (8)' },
+          { value: 'product',   label: 'Product' },
+          { value: 'service',   label: 'Service' },
+          { value: 'education', label: 'Education' },
+          { value: 'devops',    label: 'DevOps' },
         ],
 
         allProjects: [
-          { id:1,  title:'Novu — SaaS Dashboard',  category:'saas',      categoryLabel:'SaaS',         tags:['SaaS','Figma','Tailwind'],           year:'2025', desc:'Complete redesign of a B2B notification platform. Reduced cognitive load by 40% and improved trial-to-paid conversion.',    img:'https://images.unsplash.com/photo-1551650975-87deedd944c3?w=700&q=80',  url:'case-study.html' },
-          { id:2,  title:'Finlo — Fintech App',    category:'landing',   categoryLabel:'Landing page', tags:['Landing page','Fintech','Alpine.js'], year:'2024', desc:'Marketing site and onboarding flow for a personal finance app targeting young professionals.',                              img:'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700&q=80', url:'case-study.html' },
-          { id:3,  title:'Orea — Creative Agency', category:'agency',    categoryLabel:'Agency',       tags:['Agency','Animation'],                year:'2024', desc:'Bold editorial site for a Paris-based branding studio. Scroll-driven animations and custom cursor.',                      img:'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=700&q=80', url:'case-study.html' },
-          { id:4,  title:'Vesta — Real Estate',    category:'landing',   categoryLabel:'Landing page', tags:['Landing page','Real Estate'],         year:'2024', desc:'Conversion-focused landing page for a proptech startup entering the French market.',                                      img:'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=700&q=80',  url:'case-study.html' },
-          { id:5,  title:'Arkio — SaaS Analytics', category:'saas',      categoryLabel:'SaaS',         tags:['SaaS','Dashboard','Figma'],           year:'2024', desc:'Data visualisation dashboard for a B2B analytics platform. Designed for clarity at high data density.',                img:'https://images.unsplash.com/photo-1581472723648-909f4851d4ae?w=700&q=80', url:'case-study.html' },
-          { id:6,  title:'Bloom — E-commerce',     category:'ecommerce', categoryLabel:'E-commerce',   tags:['E-commerce','Shopify'],               year:'2023', desc:'Custom Shopify theme for a sustainable cosmetics brand. Mobile-first with high emphasis on product imagery.',           img:'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=700&q=80',  url:'case-study.html' },
-          { id:7,  title:'Mira — Health App',      category:'landing',   categoryLabel:'Landing page', tags:['Landing page','Health','Tailwind'],   year:'2023', desc:'App landing page for a mental wellness startup. Warm, accessible design with strong social proof.',                    img:'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=700&q=80', url:'case-study.html' },
-          { id:8,  title:'Noto — Agency Rebrand',  category:'agency',    categoryLabel:'Agency',       tags:['Agency','Rebrand'],                  year:'2023', desc:'Full rebrand and website for a digital communications agency in Lyon.',                                                img:'https://images.unsplash.com/photo-1497366216548-37526070297c?w=700&q=80', url:'case-study.html' },
-          { id:9,  title:'Kova — E-commerce',      category:'ecommerce', categoryLabel:'E-commerce',   tags:['E-commerce','Figma'],                year:'2023', desc:'Product page redesign and checkout optimisation for a DTC furniture brand. Reduced cart abandonment by 18%.',         img:'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=700&q=80',  url:'case-study.html' },
+          { id:1, title:'Nexchang', category:'product', categoryLabel:'Product', tags:['Product','Full Stack','Deploy'], year:'2025', desc:'Plateforme web avec contribution au developpement et a la mise en production.', img:'https://s.wordpress.com/mshots/v1/https%3A%2F%2Fnexchang.com?w=1200', url:'https://nexchang.com' },
+          { id:2, title:'NBBC Solution (Local)', category:'service', categoryLabel:'Service', tags:['Service','Web','Ops'], year:'2025', desc:'Environnement local de service web avec integration et configuration technique.', img:'https://s.wordpress.com/mshots/v1/https%3A%2F%2Flocal.nbbcsolution.com?w=1200', url:'https://local.nbbcsolution.com' },
+          { id:3, title:'Meetral', category:'product', categoryLabel:'Product', tags:['Product','Frontend','Deploy'], year:'2025', desc:'Application web produit avec participation active au developpement et au deploiement.', img:'https://s.wordpress.com/mshots/v1/https%3A%2F%2Fmeetral.com?w=1200', url:'https://meetral.com' },
+          { id:4, title:'EKR AgroVision', category:'service', categoryLabel:'Service', tags:['AgriTech','Web','Deploy'], year:'2025', desc:'Projet orienté domaine agricole avec contribution a la realisation technique et a la mise en ligne.', img:'https://s.wordpress.com/mshots/v1/https%3A%2F%2Fekr-agrovision.com?w=1200', url:'https://ekr-agrovision.com' },
+          { id:5, title:'PY Smoky Nine', category:'product', categoryLabel:'Product', tags:['Product','Vercel','Frontend'], year:'2024', desc:'Application web deployee sur Vercel avec participation a l'implementation et au suivi.', img:'https://s.wordpress.com/mshots/v1/https%3A%2F%2Fpy-smoky-nine.vercel.app?w=1200', url:'https://py-smoky-nine.vercel.app' },
+          { id:6, title:'Motorage Web MV', category:'service', categoryLabel:'Service', tags:['Auto','Web','Vercel'], year:'2024', desc:'Projet web du secteur automobile, avec contribution sur developpement et deploiement.', img:'https://s.wordpress.com/mshots/v1/https%3A%2F%2Fmotorage-webmv.vercel.app?w=1200', url:'https://motorage-webmv.vercel.app' },
+          { id:7, title:'RepCours', category:'education', categoryLabel:'Education', tags:['Education','Web App','Vercel'], year:'2024', desc:'Application orientee education avec approche produit et disponibilite en ligne.', img:'https://s.wordpress.com/mshots/v1/https%3A%2F%2Frepcours.vercel.app?w=1200', url:'https://repcours.vercel.app' },
+          { id:8, title:'Le Brain ET', category:'devops', categoryLabel:'DevOps', tags:['DevOps','Deployment','Infra'], year:'2025', desc:'Participation au developpement et surtout au deploiement, operations et stabilisation de la plateforme.', img:'https://s.wordpress.com/mshots/v1/https%3A%2F%2Flebrainet.com?w=1200', url:'https://lebrainet.com' },
         ],
 
         get visibleCount() {
