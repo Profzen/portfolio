@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV – KOUMAI Abdel-Aziz</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+/* ===== RESET PRINT ===== */
+@page{
+  size: A4;
+  margin: 0;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html, body{
+  width:210mm;
+  height:297mm;
+  margin:0;
+  padding:0;
+  font-family:"Segoe UI", Arial, sans-serif;
+  color:#1f2937;
+}
+
+/* ===== VARIABLES ===== */
+:root{
+  --blue:#0f2a44;
+  --blue-dark:#0b1f33;
+  --green:#2fa38a;
+  --green-light:#3db89d;
+  --green-soft:#e8f7f3;
+  --green-softer:#f4fbf9;
+  --gray:#6b7280;
+  --gray-light:#9ca3af;
+  --text-dark:#1f2937;
+}
+
+/* ===== CV CONTAINER ===== */
+.cv{
+  width:210mm;
+  height:297mm;
+  display:flex;
+  flex-direction:column;
+}
+
+/* ===== HEADER ===== */
+.header{
+  background:linear-gradient(135deg,#0f2a44 0%,#1a3a5a 50%,#0b1f33 100%);
+  color:#fff;
+  padding:18mm 18mm 12mm;
+  position:relative;
+  box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.header::after{
+  content:"";
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  height:4px;
+  background:linear-gradient(90deg, var(--green) 0%, var(--green-light) 100%);
+}
+
+.header h1{
+  margin:0;
+  font-size:28px;
+  font-weight:800;
+  letter-spacing:0.5px;
+  text-shadow:0 2px 4px rgba(0,0,0,0.2);
+}
+
+.header h2{
+  margin:8px 0 16px;
+  font-size:14px;
+  font-weight:500;
+  color:#d1e8ff;
+  letter-spacing:0.3px;
+}
+
+.header .infos{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+  font-size:11.5px;
+}
+
+.header .infos > div{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 8px;
+  background:rgba(255,255,255,0.08);
+  border-radius:4px;
+  transition:all 0.3s ease;
+}
+
+.header .infos > div:hover{
+  background:rgba(255,255,255,0.15);
+  transform:translateY(-1px);
+}
+
+.header .infos i{
+  width:16px;
+  text-align:center;
+  color:#3db89d;
+  font-size:13px;
+}
+
+
+/* ===== BODY ===== */
+.body{
+  flex:1;
+  display:flex;
+}
+
+/* ===== LEFT COLUMN ===== */
+.left{
+  width:35%;
+  background:linear-gradient(180deg,var(--green-softer) 0%,var(--green-soft) 40%,#ffffff 100%);
+  padding:12mm 10mm;
+  border-right:4px solid var(--green);
+  box-shadow:2px 0 6px rgba(0,0,0,0.03);
+}
+
+.block{
+  margin-bottom:14mm;
+}
+
+.block h3{
+  font-size:12px;
+  color:var(--blue);
+  text-transform:uppercase;
+  letter-spacing:1.2px;
+  margin-bottom:6mm;
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:7px;
+  font-weight:700;
+}
+
+.block h3 i{
+  color:var(--green);
+  font-size:14px;
+  filter:drop-shadow(0 1px 2px rgba(47,163,138,0.3));
+}
+
+.block h3::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-3mm;
+  width:35mm;
+  height:3px;
+  background:linear-gradient(90deg, var(--green) 0%, var(--green-light) 70%, transparent 100%);
+  border-radius:2px;
+}
+
+.block ul{
+  padding-left:16px;
+  margin:0;
+  font-size:11.5px;
+  line-height:1.7;
+  color:var(--text-dark);
+}
+
+.block li{
+  margin-bottom:5px;
+  position:relative;
+}
+
+.block li::marker{
+  color:var(--green);
+}
+
+.contact-ref{
+  display:block;
+  margin-top:3px;
+  font-size:11px;
+  color:var(--green);
+  font-weight:500;
+  font-style:normal;
+}
+
+/* ===== RIGHT COLUMN ===== */
+.right{
+  width:65%;
+  padding:12mm 12mm;
+}
+
+/* ===== PROFILE HIGHLIGHT ===== */
+.profile-box{
+  background:linear-gradient(135deg, var(--green-softer) 0%, var(--green-soft) 100%);
+  padding:8mm;
+  border-left:6px solid var(--green);
+  border-radius:0 6px 6px 0;
+  margin-bottom:12mm;
+  box-shadow:0 3px 10px rgba(47,163,138,0.08);
+  position:relative;
+}
+
+.profile-box::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  border-radius:0 6px 6px 0;
+  border:1px solid rgba(47,163,138,0.1);
+  pointer-events:none;
+}
+
+.profile-box h3{
+  margin:0 0 6mm;
+  font-size:14px;
+  color:var(--blue);
+  text-transform:uppercase;
+  letter-spacing:1.3px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-weight:700;
+}
+
+.profile-box h3 i{
+  color:var(--green);
+  font-size:17px;
+  filter:drop-shadow(0 2px 3px rgba(47,163,138,0.3));
+}
+
+.profile-box p{
+  font-size:12.5px;
+  line-height:1.75;
+  margin:0;
+  color:var(--text-dark);
+  text-align:justify;
+}
+
+/* ===== SECTIONS ===== */
+.section{
+  margin-bottom:10mm;
+}
+
+.section h3{
+  font-size:14px;
+  color:var(--blue);
+  text-transform:uppercase;
+  letter-spacing:1.3px;
+  margin-bottom:7mm;
+  border-left:5px solid var(--green);
+  padding-left:6mm;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-weight:700;
+}
+
+.section h3 i{
+  color:var(--green);
+  font-size:17px;
+  filter:drop-shadow(0 2px 3px rgba(47,163,138,0.3));
+}
+
+
+/* ===== EXPERIENCE ===== */
+.exp{
+  margin-bottom:7mm;
+  padding-left:7mm;
+  padding-top:2mm;
+  padding-bottom:2mm;
+  border-left:3px solid #d1ebe4;
+  position:relative;
+  transition:all 0.3s ease;
+}
+
+.exp::before{
+  content:"";
+  position:absolute;
+  left:-5px;
+  top:4mm;
+  width:9px;
+  height:9px;
+  background:var(--green);
+  border-radius:50%;
+  border:2px solid #ffffff;
+  box-shadow:0 0 0 2px #d1ebe4;
+}
+
+.exp:hover{
+  border-left-color:var(--green-light);
+  background:rgba(47,163,138,0.02);
+  border-radius:0 4px 4px 0;
+}
+
+.exp-title{
+  display:flex;
+  justify-content:space-between;
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--blue);
+  line-height:1.4;
+  margin-bottom:2mm;
+}
+
+.exp-date{
+  font-size:10.5px;
+  color:var(--gray);
+  font-weight:500;
+  white-space:nowrap;
+  padding:2px 8px;
+  background:rgba(107,114,128,0.06);
+  border-radius:3px;
+}
+
+.exp-company{
+  font-size:11.5px;
+  color:var(--gray-light);
+  margin:2mm 0 2mm;
+  font-style:italic;
+}
+
+.exp ul{
+  padding-left:18px;
+  font-size:11.5px;
+  line-height:1.65;
+  margin:0;
+  color:var(--text-dark);
+}
+
+.exp li{
+  margin-bottom:3px;
+  position:relative;
+}
+
+.exp li::marker{
+  color:var(--green-light);
+  font-size:0.9em;
+}
+</style>
+</head>
+
+<body>
+
+<div class="cv">
+
+<!-- HEADER -->
+<div class="header">
+  <h1>KOUMAI Abdel-Aziz</h1>
+  <h2>Master 2 — Informatique Système · Développeur Full Stack & DevOps (Data / Web / Infra)</h2>
+  <div class="infos">
+    <div><i class="fas fa-map-marker-alt"></i> Agoè Assiyéyé, Lomé</div>
+    <div><i class="fas fa-phone-alt"></i> 92 02 67 92</div>
+    <div><i class="fas fa-envelope"></i> koumaiabdelaziz@gmail.com</div>
+    <div><i class="fas fa-birthday-cake"></i> 29/05/2001</div>
+  </div>
+</div>
+
+<div class="body">
+
+<!-- LEFT -->
+<div class="left">
+
+  <div class="block">
+    <h3><i class="fas fa-tools"></i> Compétences</h3>
+    <ul>
+      <li>Python (pandas, numpy, SQLAlchemy)</li>
+      <li>Développement Web : Next.js, React, Django</li>
+      <li>Git & CI/CD</li>
+      <li>Pipelines / ETL & Data</li>
+      <li>Cloud (bases)</li>
+      <li>Observabilité & QA</li>
+      <li>Sécurité & gouvernance</li>
+    </ul>
+  </div>
+
+  <div class="block">
+    <h3><i class="fas fa-graduation-cap"></i> Formations</h3>
+    <ul>
+      <li><strong>Master 2 — Informatique Système</strong><br>2025 (en cours)<br>EPL, Lomé</li>
+      <li><strong>Licence — Maintenance Réseaux Informatiques</strong><br>2019 – 2023<br>CIC, Lomé</li>
+    </ul>
+  </div>
+
+  <div class="block">
+    <h3><i class="fas fa-language"></i> Langues</h3>
+    <ul>
+      <li>Français – Courant</li>
+      <li>Anglais – Intermédiaire</li>
+    </ul>
+  </div>
+
+  <div class="block">
+    <h3><i class="fas fa-flask"></i> Soft Skills</h3>
+    <ul>
+      <li>Communication</li>
+      <li>Priorisation</li>
+      <li>Travail en équipe</li>
+      <li>Documentation</li>
+      <li>Rigueur / QA</li>
+      <li>Sens produit</li>
+    </ul>
+  </div>
+
+  <div class="block">
+    <h3><i class="fas fa-tools"></i> Outils & Bibliothèques</h3>
+    <ul>
+      <li>Python, pandas, numpy</li>
+      <li>SQL / SQLAlchemy</li>
+      <li>Docker</li>
+      <li>Linux</li>
+      <li>Git, GitLab CI</li>
+      <li>Ansible (bases)</li>
+      <li>Prometheus (notions)</li>
+      <li>Great Expectations (notions)</li>
+    </ul>
+  </div>
+
+</div>
+
+<!-- RIGHT -->
+<div class="right">
+
+  <div class="profile-box">
+    <h3><i class="fas fa-user-circle"></i> Profil</h3>
+    <p>
+      Développeur Full Stack & DevOps avec de solides compétences en Python (pandas, numpy, SQLAlchemy) et développement web moderne (Next.js, React, Django). Pratique concrète des pipelines CI/CD, containerisation et infrastructure cloud. Passionné par la conception d'applications performantes et la qualité du code, alliant rigueur DevOps et innovation frontend.
+    </p>
+  </div>
+
+  <div class="section">
+    <h3><i class="fas fa-briefcase"></i> Expériences professionnelles</h3>
+
+    <div class="exp">
+      <div class="exp-title">
+        <span>Assistant DevOps / Support de déploiement</span>
+        <span class="exp-date">02/2024 – 01/2026</span>
+      </div>
+      <div class="exp-company">NBBC Solution — Lomé</div>
+      <ul>
+        <li>Rédaction et exécution de scripts Python et Bash pour automatiser tâches régulières.</li>
+        <li>Participation à la containerisation d'applications Python (images Docker pour tests).</li>
+        <li>Contribution à la mise en place de pipelines CI (build & test) et rédaction de runbooks.</li>
+        <li>Conception et développement d'une application web d'échange crypto-fiat avec gestion des transactions sécurisées.</li>
+      </ul>
+    </div>
+
+    <div class="exp">
+      <div class="exp-title">
+        <span>Technicien support applicatif</span>
+        <span class="exp-date">07/2023 – 11/2023</span>
+      </div>
+      <div class="exp-company">Agence Nationale du Volontariat au Togo — Lomé</div>
+      <ul>
+        <li>Assistance aux déploiements web (Nginx, scripts de démarrage) et gestion basique des certificats.</li>
+        <li>Collecte de logs et mise en place d'indicateurs pour aider au diagnostic applicatif.</li>
+        <li>Participation à la documentation et procédures de sauvegarde.</li>
+      </ul>
+    </div>
+
+    <div class="exp">
+      <div class="exp-title">
+        <span>Assistant système — automatisation</span>
+        <span class="exp-date">03/2023 – 07/2023</span>
+      </div>
+      <div class="exp-company">Newbossbusinesscenter — Lomé</div>
+      <ul>
+        <li>Automatisation du provisionnement via scripts ; création de guides d'installation.</li>
+        <li>Participation aux tests d'intégration entre services et retours qualité.</li>
+      </ul>
+    </div>
+
+    <div class="exp">
+      <div class="exp-title">
+        <span>Projet technique — Plateforme de Marché en Ligne</span>
+        <span class="exp-date">03/2025</span>
+      </div>
+      <div class="exp-company">EPL — Lomé</div>
+      <ul>
+        <li>Conception d'une API REST robuste (Flask) pour plateforme de marché décentralisée avec architecture microservices.</li>
+        <li>Intégration d'algorithmes de recommandation IA pour optimisation du matching vendeur-client et ranking des meilleurs vendeurs.</li>
+        <li>Développement d'une carte interactive géolocalisant marchands et clients avec système de recherche contextuelle.</li>
+        <li>Système complet de gestion d'inventaire : synchronisation stocks en temps réel, alertes, historique transactions.</li>
+
+      </ul>
+    </div>
+
+  </div>
+
+
+
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>
