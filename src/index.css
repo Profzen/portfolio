@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    color: #232e3c;
+    background-color: #ffffff;
+  }
+}
+
+/* Signature Raven heading subtle highlight bar */
+.raven-heading-highlight {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+}
+
+.raven-heading-highlight::after {
+  content: '';
+  position: absolute;
+  left: -8px;
+  right: -8px;
+  bottom: 4px;
+  height: 14px;
+  background: #f1f5fb;
+  border-radius: 999px;
+  z-index: -1;
+}
+
+/* Raven organic blob masks */
+.raven-blob {
+  border-radius: 56% 44% 58% 42% / 44% 54% 46% 56%;
+}
+
+.raven-blob-outer {
+  border-radius: 48% 52% 45% 55% / 56% 42% 58% 44%;
+}
+
+.raven-blob-alt {
+  border-radius: 42% 58% 60% 40% / 48% 44% 56% 52%;
+}
+
+/* Folio-inspired warm ambient glows inside dark contact card */
+.folio-glow-top {
+  background: radial-gradient(
+    circle at 82% 24%,
+    rgba(255, 107, 43, 0.24) 0%,
+    rgba(255, 107, 43, 0.08) 32%,
+    transparent 65%
+  );
+}
+
+.folio-glow-bottom {
+  background: radial-gradient(
+    circle at 12% 88%,
+    rgba(255, 107, 43, 0.16) 0%,
+    rgba(255, 107, 43, 0.04) 30%,
+    transparent 60%
+  );
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
