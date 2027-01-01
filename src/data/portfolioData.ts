@@ -28,6 +28,9 @@ export interface ProjectItem {
   gradient: string
 }
 
+const BASE = import.meta.env.BASE_URL
+export const asset = (path: string) => `${BASE}${path.replace(/^\/+/, '')}`
+
 export const PROFILE = {
   firstName: 'Abdel-Aziz',
   lastName: 'KOUMAI',
@@ -40,8 +43,8 @@ export const PROFILE = {
   email: 'koumaiabdelaziz@gmail.com',
   github: 'https://github.com/Profzen',
   githubHandle: 'github.com/Profzen',
-  cvUrl: '/CV_KOUMAI_Abdel-Aziz.pdf',
-  // Remplacez `null` par '/photo-pro.jpg' (dans public/) dès que votre photo professionnelle est prête
+  cvUrl: asset('CV_KOUMAI_Abdel-Aziz.pdf'),
+  // Remplacez `null` par asset('photo-pro.jpg') (dans public/) dès que votre photo professionnelle est prête
   photoUrl: null as string | null,
   heroSummary:
     "Je conçois, designe, automatise et déploie des plateformes web & mobiles, des infrastructures Linux/Oracle résilientes et des solutions Data & IA prêtes pour la production.",
@@ -302,7 +305,7 @@ export const PROJECTS: ProjectItem[] = [
     tags: ['Web', 'DevOps', 'Production'],
     url: 'https://smart2dservices.com',
     domainLabel: 'smart2dservices.com',
-    image: '/projects/smart2d.jpg?v=2',
+    image: asset('projects/smart2d.jpg?v=2'),
     gradient: 'from-[#18181B] to-[#FE4300]',
   },
   {
@@ -316,7 +319,7 @@ export const PROJECTS: ProjectItem[] = [
     tags: ['React', 'Hono', 'Neon Postgres', 'Three.js'],
     url: 'https://luxy-navy.vercel.app',
     domainLabel: 'luxy-navy.vercel.app',
-    image: '/projects/luxy.jpg?v=2',
+    image: asset('projects/luxy.jpg?v=2'),
     gradient: 'from-[#18181B] to-[#F97316]',
   },
   {
@@ -330,7 +333,7 @@ export const PROJECTS: ProjectItem[] = [
     tags: ['Expo', 'Fastify', 'PostgreSQL'],
     url: 'https://fisabilillah.io',
     domainLabel: 'fisabilillah.io',
-    image: '/projects/fisabilillah.jpg?v=2',
+    image: asset('projects/fisabilillah.jpg?v=2'),
     gradient: 'from-[#064E3B] to-[#059669]',
   },
   {
@@ -344,7 +347,7 @@ export const PROJECTS: ProjectItem[] = [
     tags: ['NestJS', 'Next.js', 'Expo', 'PostgreSQL'],
     url: 'https://siryiafront.vercel.app',
     domainLabel: 'siryiafront.vercel.app',
-    image: '/projects/siryia.jpg?v=4',
+    image: asset('projects/siryia.jpg?v=4'),
     gradient: 'from-[#1E293B] to-[#FE4300]',
   },
   {
@@ -358,7 +361,7 @@ export const PROJECTS: ProjectItem[] = [
     tags: ['Next.js', 'MongoDB', 'Cloudinary'],
     url: 'https://www.ekr-agrovision.com/',
     domainLabel: 'ekr-agrovision.com',
-    image: '/projects/ekr.jpg?v=2',
+    image: asset('projects/ekr.jpg?v=2'),
     gradient: 'from-[#14532D] to-[#16A34A]',
   },
   {
@@ -372,7 +375,7 @@ export const PROJECTS: ProjectItem[] = [
     tags: ['Microservices', 'SSO', 'RAG IA', 'DevOps'],
     url: 'https://nbbcsolution.com',
     domainLabel: 'nbbcsolution.com',
-    image: '/projects/nbbc.jpg?v=2',
+    image: asset('projects/nbbc.jpg?v=2'),
     gradient: 'from-[#0F172A] to-[#2563EB]',
   },
   {
@@ -386,7 +389,7 @@ export const PROJECTS: ProjectItem[] = [
     tags: ['iOS', 'Android', 'Mobile UX'],
     url: 'https://dizzitup.com',
     domainLabel: 'dizzitup.com',
-    image: '/projects/dizzitup.jpg?v=2',
+    image: asset('projects/dizzitup.jpg?v=2'),
     gradient: 'from-[#0F172A] to-[#3B82F6]',
   },
 
