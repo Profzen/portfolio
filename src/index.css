@@ -4,89 +4,52 @@
 
 @layer base {
   html {
-    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-    color: #232e3c;
+    font-family: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+    color: #111111;
     background-color: #ffffff;
   }
 }
 
-/* Signature Raven heading subtle highlight bar */
-.raven-heading-highlight {
-  position: relative;
-  display: inline-block;
-  z-index: 1;
-}
-
-.raven-heading-highlight::after {
-  content: '';
-  position: absolute;
-  left: -8px;
-  right: -8px;
-  bottom: 4px;
-  height: 14px;
-  background: #edf3fc;
-  border-radius: 999px;
-  z-index: -1;
-}
-
-/* Raven organic blob shapes */
-.raven-blob {
-  border-radius: 56% 44% 58% 42% / 44% 54% 46% 56%;
-}
-
-.raven-blob-outer {
-  border-radius: 48% 52% 45% 55% / 56% 42% 58% 44%;
-}
-
-/* Raven-harmonized ambient glows inside the Contact card (Blue & Mint, no clashing orange) */
-.raven-contact-glow-top {
+/* Warm vermilion ambient glows for dark 3D stage & Contact card */
+.accent-glow-top {
   background: radial-gradient(
-    circle at 84% 20%,
-    rgba(44, 123, 229, 0.34) 0%,
-    rgba(44, 123, 229, 0.1) 34%,
-    transparent 66%
+    circle at 82% 22%,
+    rgba(254, 67, 0, 0.28) 0%,
+    rgba(254, 67, 0, 0.08) 34%,
+    transparent 65%
   );
 }
 
-.raven-contact-glow-bottom {
+.accent-glow-bottom {
   background: radial-gradient(
-    circle at 12% 86%,
-    rgba(0, 201, 167, 0.24) 0%,
-    rgba(0, 201, 167, 0.06) 32%,
-    transparent 62%
+    circle at 12% 88%,
+    rgba(254, 67, 0, 0.18) 0%,
+    rgba(254, 67, 0, 0.04) 30%,
+    transparent 60%
   );
 }
 
-/* Smooth infinite marquee for tech ribbon */
-@keyframes marqueeScroll {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marqueeScroll 32s linear infinite;
-}
-
-.animate-marquee:hover {
-  animation-play-state: paused;
-}
-
-@keyframes floatSlow {
+@keyframes waveHand {
   0%,
   100% {
-    transform: translateY(0px);
+    transform: rotate(0deg);
   }
-  50% {
-    transform: translateY(-10px);
+  20% {
+    transform: rotate(16deg);
+  }
+  40% {
+    transform: rotate(-8deg);
+  }
+  60% {
+    transform: rotate(14deg);
+  }
+  80% {
+    transform: rotate(-4deg);
   }
 }
 
-.animate-float-slow {
-  animation: floatSlow 5.5s ease-in-out infinite;
+.animate-wave {
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: waveHand 2.4s ease-in-out infinite;
 }

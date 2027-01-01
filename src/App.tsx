@@ -1,5 +1,5 @@
-import { Navbar } from './components/Navbar'
 import { Hero } from './components/Hero'
+import { AboutSection } from './components/AboutSection'
 import { TechStackSection } from './components/TechStackSection'
 import { ProjectsSection } from './components/ProjectsSection'
 import { ContactSection } from './components/ContactSection'
@@ -8,11 +8,11 @@ import { ScrollProgressBar } from './components/MotionPrimitives'
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-white text-raven-ink">
+    <div className="min-h-screen bg-white text-ink">
       <ScrollProgressBar />
-      <Navbar />
       <main>
         <Hero />
+        <AboutSection />
         <TechStackSection />
         <ProjectsSection />
         <ContactSection />

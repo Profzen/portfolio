@@ -4,30 +4,29 @@ export default {
   theme: {
     extend: {
       colors: {
-        raven: {
-          blue: '#2C7BE5',
-          blueDark: '#1A5FD0',
-          blueSoft: '#EEF4FF',
-          mint: '#00C9A7',
-          mintDark: '#00B395',
-          mintSoft: '#E3FBF5',
-          navy: '#0E1F3D',
-          navyCard: '#152A4E',
-          navyInput: '#1A335C',
-          ink: '#232E3C',
-          slate: '#5E6E82',
-          muted: '#8DA2B5',
-          surface: '#F7FAFF',
+        accent: {
+          DEFAULT: '#FE4300',
+          hover: '#E03B00',
+          soft: '#FFF1EC',
+        },
+        ink: {
+          DEFAULT: '#111111',
+          muted: '#666666',
+          subtle: '#8A8A8A',
+        },
+        surface: {
+          DEFAULT: '#F5F5F5',
+          dark: '#111114',
+          card: '#1A1A1F',
         },
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', '"Inter"', 'system-ui', 'sans-serif'],
-        display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        sans: ['"Bricolage Grotesque"', '"Inter"', 'system-ui', 'sans-serif'],
+        body: ['"Inter"', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        raven: '0 20px 50px -15px rgba(35, 46, 60, 0.08)',
-        'raven-lg': '0 30px 75px -20px rgba(35, 46, 60, 0.14)',
-        'raven-card': '0 12px 35px -10px rgba(44, 123, 229, 0.18)',
+        editorial: '0 24px 60px -20px rgba(17, 17, 17, 0.12)',
+        'editorial-lg': '0 32px 80px -20px rgba(17, 17, 17, 0.18)',
       },
     },
   },

@@ -1,10 +1,9 @@
 export interface TechItem {
   id: string
   name: string
-  category: 'frontend' | 'backend' | 'infra' | 'data'
+  category: 'frontend' | 'design' | 'backend' | 'infra' | 'data'
   iconUrl: string
   level: string
-  accent: string
 }
 
 export interface MotionScene {
@@ -12,10 +11,7 @@ export interface MotionScene {
   number: string
   badge: string
   title: string
-  subtitle: string
   description: string
-  colorFrom: string
-  colorTo: string
 }
 
 export interface ProjectItem {
@@ -24,12 +20,11 @@ export interface ProjectItem {
   subtitle: string
   description: string
   visitable: boolean
-  category: 'live' | 'ai-data' | 'fullstack'
+  category: 'live' | 'other'
   tags: string[]
   url?: string
   domainLabel?: string
   image?: string
-  accent?: 'white' | 'mint' | 'blue'
   gradient: string
 }
 
@@ -37,8 +32,7 @@ export const PROFILE = {
   firstName: 'Abdel-Aziz',
   lastName: 'KOUMAI',
   fullName: 'KOUMAI Abdel-Aziz',
-  brandPrefix: 'koumai',
-  brandSuffix: 'DEV',
+  initial: 'K',
   title: 'Ingénieur Infrastructure · Data · DevOps',
   location: 'Lomé, Togo',
   phone: '+228 92 02 67 92',
@@ -49,8 +43,11 @@ export const PROFILE = {
   cvUrl: '/CV_KOUMAI_Abdel-Aziz.pdf',
   // Remplacez `null` par '/photo-pro.jpg' (dans public/) dès que votre photo professionnelle est prête
   photoUrl: null as string | null,
-  summary:
-    "Je conçois, automatise et déploie des plateformes web & mobiles, des infrastructures Linux/Oracle résilientes et des systèmes Data & IA prêts pour la production.",
+  heroSummary:
+    "Je conçois, designe, automatise et déploie des plateformes web & mobiles, des infrastructures Linux/Oracle résilientes et des solutions Data & IA prêtes pour la production.",
+  aboutSummary:
+    "J'interviens de la maquette (Figma, Photoshop) jusqu'au déploiement en production (Linux, Docker, Oracle, Airflow, Grafana), avec une exigence constante sur l'ergonomie, la fiabilité et la performance.",
+  languages: ['Français (C1)', 'Anglais (B2)'],
 }
 
 export const MOTION_SCENES: MotionScene[] = [
@@ -58,45 +55,41 @@ export const MOTION_SCENES: MotionScene[] = [
     id: 'frontend',
     number: '01',
     badge: 'Frontend & Mobile',
-    title: 'Interfaces fluides & expériences 3D',
-    subtitle: 'React · Next.js · TypeScript · Tailwind · Three.js · Expo',
+    title: 'Interfaces web modernes & apps mobiles',
     description:
-      "Conception d'applications web et mobiles rapides, modernes et ergonomiques, jusqu'aux aperçus 3D interactifs dans le navigateur.",
-    colorFrom: '#2C7BE5',
-    colorTo: '#38BDF8',
+      "Développement d'applications rapides, responsives et immersives avec React, Next.js, TypeScript, Tailwind CSS, Three.js et Expo.",
+  },
+  {
+    id: 'design',
+    number: '02',
+    badge: 'Design & UI / 3D',
+    title: 'Maquettes UI, visuels & rendu 3D',
+    description:
+      "Création d'identités visuelles, maquettes interactives sur Figma, retouches et compositions graphiques sur Photoshop et expériences 3D web.",
   },
   {
     id: 'backend',
-    number: '02',
+    number: '03',
     badge: 'Backend & APIs',
     title: 'Microservices & APIs haute performance',
-    subtitle: 'Python · FastAPI · Django · NestJS · Node.js · Flask',
     description:
-      "Architectures backend modulaires, authentification SSO, APIs temps réel et intégrations de paiements sécurisés.",
-    colorFrom: '#1D4ED8',
-    colorTo: '#00C9A7',
+      'Conception de backends scalables et sécurisés avec Python, FastAPI, Django, NestJS, Node.js et Flask.',
   },
   {
     id: 'infra',
-    number: '03',
+    number: '04',
     badge: 'Infrastructure & DevOps',
     title: 'Déploiement, automatisation & supervision',
-    subtitle: 'Linux · Docker · Nginx · GitHub Actions · Bash · Grafana',
     description:
-      "Administration serveurs Linux, conteneurisation, pipelines CI/CD automatisés et observabilité en continu avec tableaux de bord Grafana.",
-    colorFrom: '#0F2952',
-    colorTo: '#2C7BE5',
+      'Administration Linux, conteneurisation Docker, reverse-proxy Nginx, CI/CD GitHub Actions, scripting Bash et tableaux de bord Grafana.',
   },
   {
     id: 'data',
-    number: '04',
+    number: '05',
     badge: 'Data, Bases & IA',
-    title: 'Données structurées, pipelines & assistants IA',
-    subtitle: 'Oracle · PostgreSQL · MongoDB · Airflow · Pandas · LLM / RAG',
+    title: 'Bases de données, pipelines & IA',
     description:
-      "Administration Oracle & PostgreSQL, orchestration de flux ETL avec Apache Airflow et intégration d'assistants RAG multi-agents.",
-    colorFrom: '#00A88A',
-    colorTo: '#2C7BE5',
+      'Administration Oracle & PostgreSQL, MongoDB, orchestration Apache Airflow, analyse Pandas et assistants IA RAG multi-agents.',
   },
 ]
 
@@ -110,7 +103,6 @@ export const TECH_STACK: TechItem[] = [
     category: 'frontend',
     iconUrl: `${DEVICON}/react/react-original.svg`,
     level: 'UI & SPA',
-    accent: '#61DAFB',
   },
   {
     id: 'nextjs',
@@ -118,7 +110,6 @@ export const TECH_STACK: TechItem[] = [
     category: 'frontend',
     iconUrl: `${DEVICON}/nextjs/nextjs-original.svg`,
     level: 'Full-Stack React',
-    accent: '#0F172A',
   },
   {
     id: 'typescript',
@@ -126,7 +117,6 @@ export const TECH_STACK: TechItem[] = [
     category: 'frontend',
     iconUrl: `${DEVICON}/typescript/typescript-original.svg`,
     level: 'Typage fort',
-    accent: '#3178C6',
   },
   {
     id: 'tailwind',
@@ -134,23 +124,43 @@ export const TECH_STACK: TechItem[] = [
     category: 'frontend',
     iconUrl: `${DEVICON}/tailwindcss/tailwindcss-original.svg`,
     level: 'Design System',
-    accent: '#38BDF8',
+  },
+  {
+    id: 'expo',
+    name: 'Expo / Mobile',
+    category: 'frontend',
+    iconUrl: `${DEVICON}/react/react-original.svg`,
+    level: 'iOS & Android',
+  },
+
+  // Design & UI / 3D (Photoshop & Figma inclus!)
+  {
+    id: 'figma',
+    name: 'Figma',
+    category: 'design',
+    iconUrl: `${DEVICON}/figma/figma-original.svg`,
+    level: 'UI / UX Design',
+  },
+  {
+    id: 'photoshop',
+    name: 'Photoshop',
+    category: 'design',
+    iconUrl: `${DEVICON}/photoshop/photoshop-original.svg`,
+    level: 'Visuels & Retouche',
   },
   {
     id: 'threejs',
     name: 'Three.js',
-    category: 'frontend',
+    category: 'design',
     iconUrl: `${DEVICON}/threejs/threejs-original.svg`,
-    level: 'Rendu 3D Web',
-    accent: '#1E293B',
+    level: 'Expériences 3D',
   },
   {
-    id: 'expo',
-    name: 'React Native / Expo',
-    category: 'frontend',
-    iconUrl: `${DEVICON}/react/react-original.svg`,
-    level: 'iOS & Android',
-    accent: '#2C7BE5',
+    id: 'tailwind-ui',
+    name: 'Tailwind UI',
+    category: 'design',
+    iconUrl: `${DEVICON}/tailwindcss/tailwindcss-original.svg`,
+    level: 'Systèmes UI',
   },
 
   // Backend & APIs
@@ -159,16 +169,14 @@ export const TECH_STACK: TechItem[] = [
     name: 'Python',
     category: 'backend',
     iconUrl: `${DEVICON}/python/python-original.svg`,
-    level: 'Backend · Data · Ops',
-    accent: '#3776AB',
+    level: 'Backend & Ops',
   },
   {
     id: 'fastapi',
     name: 'FastAPI',
     category: 'backend',
     iconUrl: `${DEVICON}/fastapi/fastapi-original.svg`,
-    level: 'API Haute Perf.',
-    accent: '#009688',
+    level: 'APIs Rapides',
   },
   {
     id: 'django',
@@ -176,7 +184,6 @@ export const TECH_STACK: TechItem[] = [
     category: 'backend',
     iconUrl: `${DEVICON}/django/django-plain.svg`,
     level: 'Web & ORM',
-    accent: '#092E20',
   },
   {
     id: 'nestjs',
@@ -184,41 +191,29 @@ export const TECH_STACK: TechItem[] = [
     category: 'backend',
     iconUrl: `${DEVICON}/nestjs/nestjs-original.svg`,
     level: 'Microservices',
-    accent: '#E0234E',
   },
   {
     id: 'nodejs',
     name: 'Node.js',
     category: 'backend',
     iconUrl: `${DEVICON}/nodejs/nodejs-original.svg`,
-    level: 'Runtime & APIs',
-    accent: '#339933',
-  },
-  {
-    id: 'flask',
-    name: 'Flask',
-    category: 'backend',
-    iconUrl: `${DEVICON}/flask/flask-original.svg`,
-    level: 'Micro-APIs',
-    accent: '#1E293B',
+    level: 'Runtime JS',
   },
 
-  // Infra & DevOps
+  // Infrastructure & DevOps
   {
     id: 'linux',
     name: 'Linux',
     category: 'infra',
     iconUrl: `${DEVICON}/linux/linux-original.svg`,
     level: 'Admin Systèmes',
-    accent: '#FCC624',
   },
   {
     id: 'docker',
     name: 'Docker',
     category: 'infra',
     iconUrl: `${DEVICON}/docker/docker-original.svg`,
-    level: 'Conteneurisation',
-    accent: '#2496ED',
+    level: 'Conteneurs',
   },
   {
     id: 'nginx',
@@ -226,7 +221,6 @@ export const TECH_STACK: TechItem[] = [
     category: 'infra',
     iconUrl: `${DEVICON}/nginx/nginx-original.svg`,
     level: 'Reverse Proxy',
-    accent: '#009639',
   },
   {
     id: 'githubactions',
@@ -234,73 +228,50 @@ export const TECH_STACK: TechItem[] = [
     category: 'infra',
     iconUrl: `${DEVICON}/githubactions/githubactions-original.svg`,
     level: 'CI / CD',
-    accent: '#2088FF',
-  },
-  {
-    id: 'bash',
-    name: 'Bash',
-    category: 'infra',
-    iconUrl: `${DEVICON}/bash/bash-original.svg`,
-    level: 'Automatisation',
-    accent: '#4EAA25',
   },
   {
     id: 'grafana',
     name: 'Grafana',
     category: 'infra',
     iconUrl: `${DEVICON}/grafana/grafana-original.svg`,
-    level: 'Supervision & Logs',
-    accent: '#F46800',
+    level: 'Supervision',
   },
 
-  // Data, Bases de données & IA
+  // Data, Bases & IA
   {
     id: 'oracle',
-    name: 'Oracle Database',
+    name: 'Oracle',
     category: 'data',
     iconUrl: `${DEVICON}/oracle/oracle-original.svg`,
     level: 'DBA & SQL',
-    accent: '#F80000',
   },
   {
     id: 'postgresql',
     name: 'PostgreSQL',
     category: 'data',
     iconUrl: `${DEVICON}/postgresql/postgresql-original.svg`,
-    level: 'Base Relationnelle',
-    accent: '#336791',
+    level: 'Relationnel',
   },
   {
     id: 'mongodb',
     name: 'MongoDB',
     category: 'data',
     iconUrl: `${DEVICON}/mongodb/mongodb-original.svg`,
-    level: 'NoSQL & Big Data',
-    accent: '#47A248',
+    level: 'NoSQL',
   },
   {
     id: 'airflow',
-    name: 'Apache Airflow',
+    name: 'Airflow',
     category: 'data',
     iconUrl: `${DEVICON}/apacheairflow/apacheairflow-original.svg`,
-    level: 'Orchestration DAGs',
-    accent: '#017CEE',
+    level: 'Orchestration',
   },
   {
     id: 'pandas',
-    name: 'Pandas & NumPy',
+    name: 'Pandas / IA',
     category: 'data',
     iconUrl: `${DEVICON}/pandas/pandas-original.svg`,
-    level: 'ETL & Analytics',
-    accent: '#150458',
-  },
-  {
-    id: 'llm-rag',
-    name: 'LLM · RAG · Agents',
-    category: 'data',
-    iconUrl: `${DEVICON}/pytorch/pytorch-original.svg`,
-    level: 'IA Générative',
-    accent: '#00C9A7',
+    level: 'Data & RAG',
   },
 ]
 
@@ -311,30 +282,28 @@ export const PROJECTS: ProjectItem[] = [
     title: 'SMART2D Services',
     subtitle: 'Vitrine Tech · Oracle & Infrastructure',
     description:
-      "Plateforme officielle présentant l'expertise infrastructure critique, DBA Oracle, DevOps et les solutions métiers.",
+      "Site officiel présentant l'expertise infrastructure critique, DBA Oracle, DevOps et les solutions métiers.",
     visitable: true,
     category: 'live',
     tags: ['Web', 'DevOps', 'Production'],
     url: 'https://smart2dservices.com',
     domainLabel: 'smart2dservices.com',
     image: '/projects/smart2d.jpg?v=2',
-    accent: 'white',
-    gradient: 'from-[#1D63ED] via-[#2C7BE5] to-[#00C9A7]',
+    gradient: 'from-[#18181B] to-[#FE4300]',
   },
   {
     id: 'luxy',
     title: 'LUXY',
     subtitle: 'E-commerce Horlogerie & Aperçu 3D',
     description:
-      'Boutique e-commerce horlogerie & chaussures avec back-office, visualisation 3D interactive (Three.js) et commande WhatsApp.',
+      'Boutique e-commerce horlogerie & chaussures avec back-office, aperçu 3D interactif (Three.js) et commande WhatsApp.',
     visitable: true,
     category: 'live',
     tags: ['React', 'Hono', 'Neon Postgres', 'Three.js'],
     url: 'https://luxy-navy.vercel.app',
     domainLabel: 'luxy-navy.vercel.app',
     image: '/projects/luxy.jpg?v=2',
-    accent: 'white',
-    gradient: 'from-[#1E293B] via-[#334155] to-[#2C7BE5]',
+    gradient: 'from-[#18181B] to-[#F97316]',
   },
   {
     id: 'fisabilillah',
@@ -348,38 +317,35 @@ export const PROJECTS: ProjectItem[] = [
     url: 'https://fisabilillah.io',
     domainLabel: 'fisabilillah.io',
     image: '/projects/fisabilillah.jpg?v=2',
-    accent: 'white',
-    gradient: 'from-[#065F46] via-[#059669] to-[#00C9A7]',
+    gradient: 'from-[#064E3B] to-[#059669]',
   },
   {
     id: 'siryia',
     title: 'Siryia',
     subtitle: 'Marketplace Multi-Services & Escrow',
     description:
-      'Écosystème complet réunissant marketplace, annuaire, messagerie temps réel, KYC, paiements avec escrow et console admin.',
+      'Écosystème complet : marketplace, annuaire, messagerie temps réel, KYC, paiements avec escrow et console admin.',
     visitable: true,
     category: 'live',
     tags: ['NestJS', 'Next.js', 'Expo', 'PostgreSQL'],
     url: 'https://siryiafront.vercel.app',
     domainLabel: 'siryiafront.vercel.app',
-    image: '/projects/siryia.jpg?v=3',
-    accent: 'white',
-    gradient: 'from-[#2563EB] via-[#4F46E5] to-[#2C7BE5]',
+    image: '/projects/siryia.jpg?v=4',
+    gradient: 'from-[#1E293B] to-[#FE4300]',
   },
   {
     id: 'ekr',
     title: 'EKR Africa Agrovision',
     subtitle: 'Site Institutionnel & Back-Office Média',
     description:
-      'Plateforme institutionnelle avec CMS sur-mesure présentant activités, produits, actualités et galerie média du groupe.',
+      'Plateforme institutionnelle avec CMS sur-mesure présentant activités, produits, actualités et galerie média.',
     visitable: true,
     category: 'live',
     tags: ['Next.js', 'MongoDB', 'Cloudinary'],
     url: 'https://www.ekr-agrovision.com/',
     domainLabel: 'ekr-agrovision.com',
     image: '/projects/ekr.jpg?v=2',
-    accent: 'white',
-    gradient: 'from-[#166534] via-[#15803D] to-[#00C9A7]',
+    gradient: 'from-[#14532D] to-[#16A34A]',
   },
   {
     id: 'nbbc',
@@ -393,23 +359,21 @@ export const PROJECTS: ProjectItem[] = [
     url: 'https://nbbcsolution.com',
     domainLabel: 'nbbcsolution.com',
     image: '/projects/nbbc.jpg?v=2',
-    accent: 'white',
-    gradient: 'from-[#0F172A] via-[#1E3A8A] to-[#2C7BE5]',
+    gradient: 'from-[#0F172A] to-[#2563EB]',
   },
   {
     id: 'dizzitup',
     title: 'DizzitUp & Mobile',
     subtitle: 'Plateforme & Apps iOS / Android',
     description:
-      'Applications mobiles iOS et Android de dizzitup.com, conçues pour des parcours utilisateurs fluides sur mobile.',
+      'Applications mobiles iOS et Android de dizzitup.com, pensées pour des parcours utilisateurs fluides sur mobile.',
     visitable: true,
     category: 'live',
     tags: ['iOS', 'Android', 'Mobile UX'],
     url: 'https://dizzitup.com',
     domainLabel: 'dizzitup.com',
     image: '/projects/dizzitup.jpg?v=2',
-    accent: 'white',
-    gradient: 'from-[#0284C7] via-[#0EA5E9] to-[#00C9A7]',
+    gradient: 'from-[#0F172A] to-[#3B82F6]',
   },
 
   // Solutions internes / IA & Data
@@ -420,10 +384,9 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "Traduction locale de questions en langage naturel vers des requêtes SQL Oracle sécurisées avec restitution claire d'audit.",
     visitable: false,
-    category: 'ai-data',
+    category: 'other',
     tags: ['LLM', 'Oracle SQL', 'Python', 'Sécurité'],
-    accent: 'mint',
-    gradient: 'from-[#00C9A7] to-[#00A88A]',
+    gradient: 'from-[#111114] to-[#27272A]',
   },
   {
     id: 'smart-transfert',
@@ -432,10 +395,9 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "Centralisation des API Ria, Omnex, Shaka et Kori avec préparation des packages d'installation et déploiement clients.",
     visitable: false,
-    category: 'fullstack',
+    category: 'other',
     tags: ['Next.js', 'FastAPI', 'PostgreSQL'],
-    accent: 'blue',
-    gradient: 'from-[#2C7BE5] to-[#1A5FD0]',
+    gradient: 'from-[#FE4300] to-[#C23000]',
   },
   {
     id: 'pipelines-data',
@@ -444,10 +406,9 @@ export const PROJECTS: ProjectItem[] = [
     description:
       'Ingestion, déduplication, agrégations analytiques MongoDB semi-structurées et indicateurs SQL mensuels automatisés.',
     visitable: false,
-    category: 'ai-data',
+    category: 'other',
     tags: ['Python', 'Airflow', 'PostgreSQL', 'MongoDB'],
-    accent: 'blue',
-    gradient: 'from-[#1D4ED8] to-[#2C7BE5]',
+    gradient: 'from-[#18181B] to-[#3F3F46]',
   },
   {
     id: 'bsevent',
@@ -456,9 +417,8 @@ export const PROJECTS: ProjectItem[] = [
     description:
       'Plateforme événementielle et billetterie en ligne avec paiements Mobile Money, crypto & PayPal, billets PDF et votes.',
     visitable: false,
-    category: 'fullstack',
+    category: 'other',
     tags: ['Next.js', 'PostgreSQL', 'Crypto', 'Mobile Money'],
-    accent: 'mint',
-    gradient: 'from-[#1E3A8A] via-[#2C7BE5] to-[#00C9A7]',
+    gradient: 'from-[#27272A] to-[#FE4300]',
   },
 ]

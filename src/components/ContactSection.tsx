@@ -26,48 +26,51 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contact" className="bg-gradient-to-b from-white to-raven-surface/80 py-20 lg:py-28">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+    <section id="contact" className="bg-white py-20 lg:py-28">
+      <div className="mx-auto max-w-6xl px-6 sm:px-8">
+        {/* Resume-Nextjs numbered header */}
         <Reveal>
-          {/* Folio Tailwind card layout — 100% harmonized to Raven's Navy / Royal Blue / Mint palette */}
-          <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-raven-navy via-[#12274B] to-[#0D1C38] px-6 py-12 sm:px-12 sm:py-16 lg:px-16 lg:py-20 shadow-raven-lg">
-            {/* Raven Blue & Mint ambient glows */}
+          <div className="flex items-baseline justify-between border-b border-ink pb-4">
+            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-ink">Contact</h2>
+            <span className="text-sm sm:text-base font-semibold text-accent">( 04 )</span>
+          </div>
+        </Reveal>
+
+        {/* Folio-style dark rounded card, 100% matched to Resume-Nextjs Vermilion Orange (#FE4300) */}
+        <Reveal delay={0.1} className="mt-12">
+          <div className="relative overflow-hidden rounded-[28px] bg-surface-dark px-6 py-12 sm:px-12 sm:py-16 lg:px-16 lg:py-20 shadow-editorial-lg">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 accent-glow-top" />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 raven-contact-glow-top"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 raven-contact-glow-bottom"
+              className="pointer-events-none absolute inset-0 accent-glow-bottom"
             />
 
             <div className="relative z-10 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
               {/* Left column */}
               <div className="lg:col-span-5 flex flex-col justify-between">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-raven-mint">
+                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">
                     PRENDRE CONTACT
                   </p>
 
-                  <h2 className="mt-4 text-4xl sm:text-5xl font-extrabold leading-[1.08] tracking-tight text-white">
+                  <h3 className="mt-4 text-4xl sm:text-5xl font-extrabold leading-[1.08] tracking-tight text-white">
                     Travaillons
                     <br />
                     ensemble
-                  </h2>
+                  </h3>
 
-                  <p className="mt-6 max-w-md text-[15px] leading-relaxed text-slate-300/85">
-                    Un projet web, mobile, une infrastructure à automatiser ou une architecture
-                    Data/IA à concevoir ? Échangeons simplement sur vos besoins.
+                  <p className="mt-6 max-w-md font-body text-[15px] leading-relaxed text-neutral-400">
+                    Un projet web, mobile, un design UI, une infrastructure à automatiser ou une
+                    architecture Data/IA à bâtir ? Parlons-en.
                   </p>
                 </div>
 
-                {/* Contact tiles harmonized to Raven */}
-                <div className="mt-10 space-y-3.5">
+                <div className="mt-10 space-y-4">
                   <a
                     href={`mailto:${PROFILE.email}`}
-                    className="group flex items-center gap-4 text-sm text-slate-200 transition-colors hover:text-white"
+                    className="group flex items-center gap-4 text-sm text-neutral-300 transition-colors hover:text-white"
                   >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/[0.08] text-raven-mint transition-all group-hover:bg-raven-blue group-hover:text-white">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/[0.07] text-neutral-300 transition-colors group-hover:bg-accent group-hover:text-white">
                       <Mail className="h-4 w-4" />
                     </span>
                     <span className="truncate">{PROFILE.email}</span>
@@ -75,9 +78,9 @@ export function ContactSection() {
 
                   <a
                     href={PROFILE.phoneHref}
-                    className="group flex items-center gap-4 text-sm text-slate-200 transition-colors hover:text-white"
+                    className="group flex items-center gap-4 text-sm text-neutral-300 transition-colors hover:text-white"
                   >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/[0.08] text-raven-mint transition-all group-hover:bg-raven-blue group-hover:text-white">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/[0.07] text-neutral-300 transition-colors group-hover:bg-accent group-hover:text-white">
                       <Phone className="h-4 w-4" />
                     </span>
                     <span>{PROFILE.phone}</span>
@@ -87,9 +90,9 @@ export function ContactSection() {
                     href={PROFILE.github}
                     target="_blank"
                     rel="noreferrer"
-                    className="group flex items-center gap-4 text-sm text-slate-200 transition-colors hover:text-white"
+                    className="group flex items-center gap-4 text-sm text-neutral-300 transition-colors hover:text-white"
                   >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/[0.08] text-raven-mint transition-all group-hover:bg-raven-blue group-hover:text-white">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/[0.07] text-neutral-300 transition-colors group-hover:bg-accent group-hover:text-white">
                       <Github className="h-4 w-4" />
                     </span>
                     <span>{PROFILE.githubHandle}</span>
@@ -98,22 +101,22 @@ export function ContactSection() {
                   <a
                     href={PROFILE.cvUrl}
                     download="CV_KOUMAI_Abdel-Aziz.pdf"
-                    className="group inline-flex items-center gap-3 pt-2 text-xs font-semibold text-raven-mint transition-colors hover:text-white"
+                    className="inline-flex items-center gap-2.5 pt-2 text-xs font-semibold text-accent transition-colors hover:text-white"
                   >
                     <Download className="h-4 w-4" />
-                    <span>Télécharger mon CV complet (PDF)</span>
+                    <span>Télécharger mon CV (PDF)</span>
                   </a>
                 </div>
               </div>
 
-              {/* Right column — Raven-styled dark-navy form */}
+              {/* Right column — Form */}
               <div className="lg:col-span-7">
-                <form onSubmit={handleSubmit} className="space-y-5">
+                <form onSubmit={handleSubmit} className="space-y-5 font-body">
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
                       <label
                         htmlFor="contact-name"
-                        className="block text-xs font-medium text-slate-200 mb-2"
+                        className="block text-xs font-medium text-neutral-300 mb-2"
                       >
                         Nom *
                       </label>
@@ -124,14 +127,14 @@ export function ContactSection() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Votre nom complet"
-                        className="w-full rounded-xl border border-white/10 bg-white/[0.07] px-4 py-3 text-sm text-white placeholder-slate-400 outline-none transition-all focus:border-raven-mint focus:bg-white/[0.1] focus:ring-2 focus:ring-raven-mint/25"
+                        className="w-full rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3 text-sm text-white placeholder-neutral-500 outline-none transition-all focus:border-accent focus:bg-white/[0.09] focus:ring-2 focus:ring-accent/25"
                       />
                     </div>
 
                     <div>
                       <label
                         htmlFor="contact-email"
-                        className="block text-xs font-medium text-slate-200 mb-2"
+                        className="block text-xs font-medium text-neutral-300 mb-2"
                       >
                         Email *
                       </label>
@@ -142,7 +145,7 @@ export function ContactSection() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="nom@entreprise.com"
-                        className="w-full rounded-xl border border-white/10 bg-white/[0.07] px-4 py-3 text-sm text-white placeholder-slate-400 outline-none transition-all focus:border-raven-mint focus:bg-white/[0.1] focus:ring-2 focus:ring-raven-mint/25"
+                        className="w-full rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3 text-sm text-white placeholder-neutral-500 outline-none transition-all focus:border-accent focus:bg-white/[0.09] focus:ring-2 focus:ring-accent/25"
                       />
                     </div>
                   </div>
@@ -150,7 +153,7 @@ export function ContactSection() {
                   <div>
                     <label
                       htmlFor="contact-subject"
-                      className="block text-xs font-medium text-slate-200 mb-2"
+                      className="block text-xs font-medium text-neutral-300 mb-2"
                     >
                       Sujet
                     </label>
@@ -159,15 +162,15 @@ export function ContactSection() {
                       type="text"
                       value={subject}
                       onChange={(e) => setSubject(e.target.value)}
-                      placeholder="Plateforme web, DevOps, Data/IA..."
-                      className="w-full rounded-xl border border-white/10 bg-white/[0.07] px-4 py-3 text-sm text-white placeholder-slate-400 outline-none transition-all focus:border-raven-mint focus:bg-white/[0.1] focus:ring-2 focus:ring-raven-mint/25"
+                      placeholder="Plateforme web, Design UI, DevOps, Data/IA..."
+                      className="w-full rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3 text-sm text-white placeholder-neutral-500 outline-none transition-all focus:border-accent focus:bg-white/[0.09] focus:ring-2 focus:ring-accent/25"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="contact-message"
-                      className="block text-xs font-medium text-slate-200 mb-2"
+                      className="block text-xs font-medium text-neutral-300 mb-2"
                     >
                       Message *
                     </label>
@@ -178,7 +181,7 @@ export function ContactSection() {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Parlez-moi de votre projet..."
-                      className="w-full resize-none rounded-xl border border-white/10 bg-white/[0.07] px-4 py-3 text-sm text-white placeholder-slate-400 outline-none transition-all focus:border-raven-mint focus:bg-white/[0.1] focus:ring-2 focus:ring-raven-mint/25"
+                      className="w-full resize-none rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3 text-sm text-white placeholder-neutral-500 outline-none transition-all focus:border-accent focus:bg-white/[0.09] focus:ring-2 focus:ring-accent/25"
                     />
                   </div>
 
@@ -186,18 +189,18 @@ export function ContactSection() {
                     whileHover={{ scale: 1.01, y: -1 }}
                     whileTap={{ scale: 0.99 }}
                     type="submit"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-raven-blue to-raven-mint px-6 py-4 text-sm font-bold text-white shadow-lg shadow-raven-blue/30 transition-all hover:brightness-110"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-6 py-4 text-sm font-bold text-white shadow-lg shadow-accent/25 transition-all hover:bg-accent-hover"
                   >
                     <span>Envoyer le message</span>
                     <ArrowRight className="h-4 w-4" />
                   </motion.button>
 
                   {submitted && (
-                    <div className="flex items-center gap-2.5 rounded-xl border border-raven-mint/30 bg-raven-mint/10 px-4 py-3 text-xs text-emerald-200">
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-raven-mint" />
+                    <div className="flex items-center gap-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-300">
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
                       <span>
-                        Votre messagerie a été ouverte avec votre message. Vous pouvez aussi écrire
-                        à <strong>{PROFILE.email}</strong>.
+                        Votre messagerie a été ouverte. Vous pouvez aussi écrire directement à{' '}
+                        <strong>{PROFILE.email}</strong>.
                       </span>
                     </div>
                   )}

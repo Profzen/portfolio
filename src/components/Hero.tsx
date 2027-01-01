@@ -1,171 +1,194 @@
-import { useRef } from 'react'
-import { Download, ArrowRight, UserRound, MapPin, Sparkles } from 'lucide-react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { Mail, Phone, MapPin, Github, Download, UserRound, ArrowDownRight } from 'lucide-react'
+import { motion } from 'framer-motion'
 import { PROFILE } from '../data/portfolioData'
-import { Tilt3DCard } from './MotionPrimitives'
 
 export function Hero() {
-  const sectionRef = useRef<HTMLElement>(null)
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start start', 'end start'],
-  })
-
-  const textY = useTransform(scrollYProgress, [0, 1], [0, 48])
-  const visualY = useTransform(scrollYProgress, [0, 1], [0, -32])
-  const visualScale = useTransform(scrollYProgress, [0, 1], [1, 0.94])
-
   return (
-    <section
-      ref={sectionRef}
-      id="accueil"
-      className="relative overflow-hidden bg-gradient-to-b from-white via-white to-raven-surface/80 pt-10 pb-20 lg:pt-16 lg:pb-28"
-    >
-      {/* Subtle ambient background glows */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-0 h-[440px] w-[440px] rounded-full bg-raven-blue/[0.06] blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 -left-24 h-[380px] w-[380px] rounded-full bg-raven-mint/[0.07] blur-3xl"
-      />
-
-      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-10">
-          {/* Left column — clean Raven typography & CTAs */}
-          <motion.div
-            style={{ y: textY }}
-            initial={{ opacity: 0, y: 28 }}
+    <section id="accueil" className="relative bg-white overflow-hidden">
+      {/* Main 50/50 split editorial hero (exact Resume-Nextjs layout) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[640px] lg:min-h-[700px]">
+        {/* Left editorial half */}
+        <div className="lg:col-span-6 flex flex-col justify-between px-6 sm:px-12 lg:pl-16 xl:pl-24 lg:pr-12 pt-8 pb-12 lg:py-10">
+          {/* Top bar: Orange circle initial + Download PDF Resume pill + clean nav */}
+          <motion.header
+            initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6"
+            transition={{ duration: 0.55 }}
+            className="flex flex-wrap items-center justify-between gap-4"
           >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.92 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.1, duration: 0.5 }}
-              className="inline-flex items-center gap-2 rounded-full bg-raven-blueSoft px-4 py-1.5 text-xs font-semibold text-raven-blue mb-6"
-            >
-              <span className="h-2 w-2 rounded-full bg-raven-mint animate-pulse" />
-              <span>Disponible pour missions &amp; projets · {PROFILE.location}</span>
-            </motion.div>
-
-            <h1 className="text-4xl sm:text-5xl lg:text-[3.7rem] leading-[1.08] tracking-tight text-raven-blue">
-              <span className="font-light">Koumai</span>{' '}
-              <span className="font-extrabold">Abdel-Aziz</span>
-            </h1>
-
-            <p className="mt-5 text-2xl sm:text-[1.9rem] font-light leading-snug text-raven-ink">
-              Ingénieur Infrastructure,{' '}
-              <span className="font-bold text-raven-blue">Data &amp; DevOps.</span>
-            </p>
-
-            <p className="mt-6 max-w-lg text-[15.5px] leading-relaxed text-raven-slate">
-              {PROFILE.summary}
-            </p>
-
-            {/* Signature Raven dual CTA */}
-            <div className="mt-10 flex flex-wrap items-center gap-5">
-              <motion.a
-                whileHover={{ scale: 1.03, y: -2 }}
-                whileTap={{ scale: 0.98 }}
-                href="#projets"
-                className="inline-flex items-center gap-2.5 rounded-xl bg-raven-blue px-6 py-3.5 text-sm font-semibold text-white shadow-raven-card transition-colors hover:bg-raven-blueDark"
+            <div className="flex items-center gap-4">
+              <a
+                href="#accueil"
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-accent text-xl font-extrabold text-white shadow-sm transition-transform hover:scale-105"
+                aria-label={PROFILE.fullName}
               >
-                <span>Explorer mes projets</span>
-                <ArrowRight className="h-4 w-4" />
-              </motion.a>
+                {PROFILE.initial}
+              </a>
 
-              <motion.a
-                whileHover={{ x: 3 }}
+              <a
                 href={PROFILE.cvUrl}
                 download="CV_KOUMAI_Abdel-Aziz.pdf"
-                className="group inline-flex items-center gap-3 text-sm font-semibold text-raven-blue transition-colors hover:text-raven-blueDark"
+                className="inline-flex items-center gap-2 rounded-full border border-accent px-5 py-2.5 text-xs sm:text-sm font-medium text-ink transition-all hover:bg-accent hover:text-white"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-raven-mintSoft text-raven-mint transition-all duration-300 group-hover:scale-110 group-hover:bg-raven-mint group-hover:text-white shadow-sm">
-                  <Download className="h-4 w-4" />
+                <Download className="h-3.5 w-3.5" />
+                <span>Télécharger mon CV (PDF)</span>
+              </a>
+            </div>
+
+            <nav className="hidden sm:flex items-center gap-6 text-sm font-medium text-ink-muted">
+              <a href="#technologies" className="transition-colors hover:text-accent">
+                Technologies
+              </a>
+              <a href="#projets" className="transition-colors hover:text-accent">
+                Projets
+              </a>
+              <a href="#contact" className="transition-colors hover:text-accent">
+                Contact
+              </a>
+            </nav>
+          </motion.header>
+
+          {/* Center-left bold Bricolage Grotesque typography */}
+          <motion.div
+            initial={{ opacity: 0, y: 28 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="my-14 lg:my-auto py-4"
+          >
+            <h1 className="text-4xl sm:text-5xl xl:text-[3.85rem] font-bold leading-[1.08] tracking-tight text-ink">
+              <span className="inline-flex items-center gap-3 flex-wrap">
+                <span>Je suis Abdel-Aziz</span>
+                <span className="animate-wave text-4xl sm:text-5xl" aria-hidden="true">
+                  👋
                 </span>
-                <span>Télécharger mon CV</span>
-              </motion.a>
+              </span>
+              <span className="block mt-2 text-ink">
+                Ingénieur <span className="text-accent">Infra &amp; DevOps</span>
+              </span>
+            </h1>
+
+            <p className="mt-6 max-w-lg font-body text-[15px] sm:text-base leading-relaxed text-ink-muted">
+              {PROFILE.heroSummary}
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <a
+                href="#projets"
+                className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-accent hover:-translate-y-0.5"
+              >
+                <span>Voir mes plateformes</span>
+                <ArrowDownRight className="h-4 w-4" />
+              </a>
+              <a
+                href="#technologies"
+                className="inline-flex items-center gap-2 rounded-full bg-surface px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-accent-soft hover:text-accent"
+              >
+                <span>Technologies utilisées</span>
+              </a>
             </div>
           </motion.div>
+        </div>
 
-          {/* Right column — Clean Raven Organic Blob Portrait Frame (no floating tech icons) */}
-          <motion.div
-            style={{ y: visualY, scale: visualScale }}
-            initial={{ opacity: 0, scale: 0.92 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.85, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6 flex justify-center lg:justify-end"
-          >
-            <div className="relative w-full max-w-[430px] aspect-square flex items-center justify-center">
-              {/* Soft rotating backdrop blob */}
-              <motion.div
-                aria-hidden="true"
-                animate={{ rotate: [0, 6, 0, -6, 0] }}
-                transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute inset-0 bg-[#EDF4FF] raven-blob-outer scale-105"
-              />
-
-              {/* Subtle mint decorative ring */}
+        {/* Right half — Full-bleed editorial portrait panel (exact Resume-Nextjs style, clean placeholder) */}
+        <motion.div
+          initial={{ opacity: 0, scale: 1.03 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-6 relative min-h-[380px] sm:min-h-[460px] lg:min-h-full bg-[#111114] overflow-hidden"
+        >
+          {PROFILE.photoUrl ? (
+            <img
+              src={PROFILE.photoUrl}
+              alt={PROFILE.fullName}
+              className="h-full w-full object-cover object-center"
+            />
+          ) : (
+            <div className="relative flex h-full w-full flex-col items-center justify-center p-10 text-center text-white">
+              {/* Warm vermilion editorial studio lighting */}
               <div
                 aria-hidden="true"
-                className="absolute -left-3 bottom-12 h-16 w-16 rounded-full border-2 border-raven-mint/35 animate-float-slow"
+                className="pointer-events-none absolute inset-0 accent-glow-top"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 accent-glow-bottom"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 opacity-[0.07]"
+                style={{
+                  backgroundImage:
+                    'radial-gradient(circle at 1px 1px, rgba(255,255,255,0.8) 1px, transparent 0)',
+                  backgroundSize: '26px 26px',
+                }}
               />
 
-              {/* Interactive 3D Tilt Portrait Blob */}
-              <Tilt3DCard maxTilt={9} glare={false} className="w-[86%] h-[86%] z-10">
-                <div className="relative h-full w-full raven-blob overflow-hidden shadow-raven-lg bg-gradient-to-br from-[#0E1F3D] via-[#1C3B70] to-[#2C7BE5]">
-                  {PROFILE.photoUrl ? (
-                    <img
-                      src={PROFILE.photoUrl}
-                      alt={PROFILE.fullName}
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <div className="relative flex h-full w-full flex-col items-center justify-center p-8 text-center text-white">
-                      <div
-                        aria-hidden="true"
-                        className="absolute inset-0 opacity-20"
-                        style={{
-                          backgroundImage:
-                            'radial-gradient(circle at 1px 1px, rgba(255,255,255,0.65) 1px, transparent 0)',
-                          backgroundSize: '22px 22px',
-                        }}
-                      />
-                      <div
-                        aria-hidden="true"
-                        className="absolute -top-12 -right-12 h-48 w-48 rounded-full bg-raven-mint/30 blur-2xl"
-                      />
-                      <div
-                        aria-hidden="true"
-                        className="absolute -bottom-14 -left-10 h-48 w-48 rounded-full bg-sky-400/25 blur-2xl"
-                      />
-
-                      <div className="relative z-10 flex flex-col items-center">
-                        <div className="flex h-24 w-24 items-center justify-center rounded-full border border-white/25 bg-white/10 backdrop-blur-md shadow-inner">
-                          <UserRound className="h-11 w-11 text-white/95 stroke-[1.5]" />
-                        </div>
-                        <div className="mt-5 text-2xl font-extrabold tracking-tight">KA</div>
-                        <div className="mt-1.5 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-raven-mint">
-                          <Sparkles className="h-3 w-3" />
-                          <span>Photo professionnelle</span>
-                        </div>
-                        <p className="mt-2 max-w-[210px] text-xs leading-relaxed text-slate-200/80">
-                          Emplacement prêt pour votre portrait
-                        </p>
-                        <div className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-[11px] font-medium text-white/90 backdrop-blur-sm">
-                          <MapPin className="h-3 w-3 text-raven-mint" />
-                          <span>{PROFILE.location}</span>
-                        </div>
-                      </div>
-                    </div>
-                  )}
+              <div className="relative z-10 flex flex-col items-center">
+                <div className="flex h-28 w-28 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] backdrop-blur-md">
+                  <UserRound className="h-12 w-12 text-white/90 stroke-[1.4]" />
                 </div>
-              </Tilt3DCard>
+                <div className="mt-6 text-3xl font-bold tracking-tight">KOUMAI Abdel-Aziz</div>
+                <p className="mt-2 text-xs font-semibold uppercase tracking-[0.22em] text-accent">
+                  Photo professionnelle
+                </p>
+                <p className="mt-2 max-w-xs font-body text-xs leading-relaxed text-neutral-400">
+                  Emplacement réservé pour votre portrait professionnel
+                </p>
+              </div>
             </div>
-          </motion.div>
+          )}
+        </motion.div>
+      </div>
+
+      {/* Bottom Contact Strip (exact Resume-Nextjs ribbon under the hero) */}
+      <div className="border-t border-neutral-100 bg-white">
+        <div className="mx-auto max-w-6xl px-6 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-3 text-sm font-medium text-ink">
+            <a
+              href={`mailto:${PROFILE.email}`}
+              className="inline-flex items-center gap-2.5 transition-colors hover:text-accent"
+            >
+              <Mail className="h-4 w-4 text-accent" />
+              <span>{PROFILE.email}</span>
+            </a>
+            <a
+              href={PROFILE.phoneHref}
+              className="inline-flex items-center gap-2.5 transition-colors hover:text-accent"
+            >
+              <Phone className="h-4 w-4 text-accent" />
+              <span>{PROFILE.phone}</span>
+            </a>
+            <span className="inline-flex items-center gap-2.5 text-ink-muted">
+              <MapPin className="h-4 w-4 text-accent" />
+              <span>{PROFILE.location}</span>
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2.5">
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-white transition-colors hover:bg-accent"
+            >
+              <Github className="h-4 w-4" />
+            </a>
+            <a
+              href={`mailto:${PROFILE.email}`}
+              aria-label="Email"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-white transition-colors hover:bg-accent"
+            >
+              <Mail className="h-4 w-4" />
+            </a>
+            <a
+              href={PROFILE.phoneHref}
+              aria-label="Téléphone"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-white transition-colors hover:bg-accent"
+            >
+              <Phone className="h-4 w-4" />
+            </a>
+          </div>
         </div>
       </div>
     </section>
