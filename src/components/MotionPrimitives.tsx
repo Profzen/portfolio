@@ -4,8 +4,26 @@ import {
   useMotionValue,
   useSpring,
   useTransform,
+  useScroll,
   type HTMLMotionProps,
 } from 'framer-motion'
+
+export function ScrollProgressBar() {
+  const { scrollYProgress } = useScroll()
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    restDelta: 0.001,
+  })
+
+  return (
+    <motion.div
+      aria-hidden="true"
+      style={{ scaleX, transformOrigin: '0% 50%' }}
+      className="fixed top-0 left-0 right-0 z-[60] h-[3px] bg-gradient-to-r from-raven-blue via-[#4B9BFF] to-raven-mint"
+    />
+  )
+}
 
 interface Tilt3DCardProps {
   children: ReactNode
@@ -25,11 +43,11 @@ export function Tilt3DCard({
   const y = useMotionValue(0)
 
   const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [maxTilt, -maxTilt]), {
-    stiffness: 260,
+    stiffness: 240,
     damping: 24,
   })
   const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-maxTilt, maxTilt]), {
-    stiffness: 260,
+    stiffness: 240,
     damping: 24,
   })
   const glareX = useTransform(x, [-0.5, 0.5], ['0%', '100%'])
@@ -61,7 +79,7 @@ export function Tilt3DCard({
           transformStyle: 'preserve-3d',
         }}
         whileHover={{ y: -6 }}
-        transition={{ type: 'spring', stiffness: 300, damping: 24 }}
+        transition={{ type: 'spring', stiffness: 280, damping: 24 }}
         className={`relative h-full ${className}`}
       >
         {children}
@@ -73,7 +91,7 @@ export function Tilt3DCard({
               background: useTransform(
                 [glareX, glareY],
                 ([gx, gy]) =>
-                  `radial-gradient(circle at ${gx} ${gy}, rgba(44, 123, 229, 0.12), transparent 62%)`
+                  `radial-gradient(circle at ${gx} ${gy}, rgba(44, 123, 229, 0.13), transparent 62%)`
               ),
             }}
           />
@@ -92,24 +110,27 @@ interface RevealProps extends HTMLMotionProps<'div'> {
 export function Reveal({
   children,
   delay = 0,
-  yOffset = 28,
+  yOffset = 36,
   className = '',
   ...rest
 }: RevealProps) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: yOffset, scale: 0.98 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{
-        duration: 0.6,
-        delay,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-      className={className}
-      {...rest}
-    >
-      {children}
-    </motion.div>
+    <div style={{ perspective: 1200 }}>
+      <motion.div
+        initial={{ opacity: 0, y: yOffset, rotateX: 10, scale: 0.97 }}
+        whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
+        viewport={{ once: true, amount: 0.14 }}
+        transition={{
+          duration: 0.7,
+          delay,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+        style={{ transformOrigin: '50% 100%' }}
+        className={className}
+        {...rest}
+      >
+        {children}
+      </motion.div>
+    </div>
   )
 }

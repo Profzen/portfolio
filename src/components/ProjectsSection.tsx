@@ -27,7 +27,6 @@ function ProjectCardVisual({
         <img
           src={project.image}
           alt={`Aperçu de ${project.title}`}
-          loading="lazy"
           onError={() => setImgError(true)}
           className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
         />
@@ -44,10 +43,10 @@ function ProjectCardVisual({
       {/* Subtle bottom gradient for polish */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/25 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/20 to-transparent"
       />
 
-      {/* Clean floating Live pill (no ugly browser top bar!) */}
+      {/* Clean floating Live pill */}
       {project.visitable && (
         <span className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold text-raven-ink shadow-sm backdrop-blur-md">
           <span className="h-2 w-2 rounded-full bg-raven-mint animate-pulse" />
@@ -85,7 +84,6 @@ export function ProjectsSection() {
   const [activeFilter, setActiveFilter] = useState<FilterKey>('all')
   const [previewProject, setPreviewProject] = useState<ProjectItem | null>(null)
 
-  // Always keep visitable platforms first!
   const sortedProjects = [...PROJECTS].sort(
     (a, b) => Number(b.visitable) - Number(a.visitable)
   )
@@ -115,7 +113,7 @@ export function ProjectsSection() {
           </p>
         </Reveal>
 
-        {/* Smooth animated filter pills */}
+        {/* Animated filter pills */}
         <div className="mt-10 flex flex-wrap items-center justify-center gap-2">
           {FILTERS.map((filter) => {
             const isActive = activeFilter === filter.key
@@ -148,17 +146,17 @@ export function ProjectsSection() {
         >
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, index) => {
-              // Raven colored highlight cards for internal IA/Data/API solutions
               if (!project.visitable && (project.accent === 'mint' || project.accent === 'blue')) {
                 const isMint = project.accent === 'mint'
                 return (
                   <motion.div
                     key={project.id}
                     layout
-                    initial={{ opacity: 0, y: 24, scale: 0.96 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    initial={{ opacity: 0, y: 28, rotateX: 8, scale: 0.96 }}
+                    whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
+                    viewport={{ once: true, amount: 0.12 }}
                     exit={{ opacity: 0, scale: 0.92 }}
-                    transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.25) }}
+                    transition={{ duration: 0.5, delay: Math.min(index * 0.04, 0.2) }}
                   >
                     <Tilt3DCard maxTilt={7} glare={false} className="group">
                       <article
@@ -198,15 +196,15 @@ export function ProjectsSection() {
                 )
               }
 
-              // Clean Visitables Cards — Edge-to-edge real HD screenshot + 3D tilt
               return (
                 <motion.div
                   key={project.id}
                   layout
-                  initial={{ opacity: 0, y: 24, scale: 0.96 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  initial={{ opacity: 0, y: 28, rotateX: 8, scale: 0.96 }}
+                  whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
+                  viewport={{ once: true, amount: 0.12 }}
                   exit={{ opacity: 0, scale: 0.92 }}
-                  transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.25) }}
+                  transition={{ duration: 0.5, delay: Math.min(index * 0.04, 0.2) }}
                 >
                   <Tilt3DCard maxTilt={7} className="group">
                     <article className="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-raven transition-shadow duration-300 group-hover:shadow-raven-lg">

@@ -7,6 +7,17 @@ export interface TechItem {
   accent: string
 }
 
+export interface MotionScene {
+  id: TechItem['category']
+  number: string
+  badge: string
+  title: string
+  subtitle: string
+  description: string
+  colorFrom: string
+  colorTo: string
+}
+
 export interface ProjectItem {
   id: string
   title: string
@@ -40,12 +51,54 @@ export const PROFILE = {
   photoUrl: null as string | null,
   summary:
     "Je conçois, automatise et déploie des plateformes web & mobiles, des infrastructures Linux/Oracle résilientes et des systèmes Data & IA prêts pour la production.",
-  pillars: [
-    { value: '8+', label: 'Plateformes en ligne' },
-    { value: '20+', label: 'Technologies maîtrisées' },
-    { value: 'Full-Stack', label: 'Infra · Data · DevOps' },
-  ],
 }
+
+export const MOTION_SCENES: MotionScene[] = [
+  {
+    id: 'frontend',
+    number: '01',
+    badge: 'Frontend & Mobile',
+    title: 'Interfaces fluides & expériences 3D',
+    subtitle: 'React · Next.js · TypeScript · Tailwind · Three.js · Expo',
+    description:
+      "Conception d'applications web et mobiles rapides, modernes et ergonomiques, jusqu'aux aperçus 3D interactifs dans le navigateur.",
+    colorFrom: '#2C7BE5',
+    colorTo: '#38BDF8',
+  },
+  {
+    id: 'backend',
+    number: '02',
+    badge: 'Backend & APIs',
+    title: 'Microservices & APIs haute performance',
+    subtitle: 'Python · FastAPI · Django · NestJS · Node.js · Flask',
+    description:
+      "Architectures backend modulaires, authentification SSO, APIs temps réel et intégrations de paiements sécurisés.",
+    colorFrom: '#1D4ED8',
+    colorTo: '#00C9A7',
+  },
+  {
+    id: 'infra',
+    number: '03',
+    badge: 'Infrastructure & DevOps',
+    title: 'Déploiement, automatisation & supervision',
+    subtitle: 'Linux · Docker · Nginx · GitHub Actions · Bash · Grafana',
+    description:
+      "Administration serveurs Linux, conteneurisation, pipelines CI/CD automatisés et observabilité en continu avec tableaux de bord Grafana.",
+    colorFrom: '#0F2952',
+    colorTo: '#2C7BE5',
+  },
+  {
+    id: 'data',
+    number: '04',
+    badge: 'Data, Bases & IA',
+    title: 'Données structurées, pipelines & assistants IA',
+    subtitle: 'Oracle · PostgreSQL · MongoDB · Airflow · Pandas · LLM / RAG',
+    description:
+      "Administration Oracle & PostgreSQL, orchestration de flux ETL avec Apache Airflow et intégration d'assistants RAG multi-agents.",
+    colorFrom: '#00A88A',
+    colorTo: '#2C7BE5',
+  },
+]
 
 const DEVICON = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons'
 
@@ -242,7 +295,7 @@ export const TECH_STACK: TechItem[] = [
     accent: '#150458',
   },
   {
-    id: 'sqlalchemy',
+    id: 'llm-rag',
     name: 'LLM · RAG · Agents',
     category: 'data',
     iconUrl: `${DEVICON}/pytorch/pytorch-original.svg`,
@@ -251,7 +304,7 @@ export const TECH_STACK: TechItem[] = [
   },
 ]
 
-// Les plateformes visitables sont placées EN PREMIÈRE LIGNE (visitable: true)
+// Plateformes visitables EN PREMIÈRE LIGNE (visitable: true)
 export const PROJECTS: ProjectItem[] = [
   {
     id: 'smart2d',
@@ -264,7 +317,7 @@ export const PROJECTS: ProjectItem[] = [
     tags: ['Web', 'DevOps', 'Production'],
     url: 'https://smart2dservices.com',
     domainLabel: 'smart2dservices.com',
-    image: '/projects/smart2d.jpg',
+    image: '/projects/smart2d.jpg?v=2',
     accent: 'white',
     gradient: 'from-[#1D63ED] via-[#2C7BE5] to-[#00C9A7]',
   },
@@ -279,7 +332,7 @@ export const PROJECTS: ProjectItem[] = [
     tags: ['React', 'Hono', 'Neon Postgres', 'Three.js'],
     url: 'https://luxy-navy.vercel.app',
     domainLabel: 'luxy-navy.vercel.app',
-    image: '/projects/luxy.jpg',
+    image: '/projects/luxy.jpg?v=2',
     accent: 'white',
     gradient: 'from-[#1E293B] via-[#334155] to-[#2C7BE5]',
   },
@@ -294,7 +347,7 @@ export const PROJECTS: ProjectItem[] = [
     tags: ['Expo', 'Fastify', 'PostgreSQL'],
     url: 'https://fisabilillah.io',
     domainLabel: 'fisabilillah.io',
-    image: '/projects/fisabilillah.jpg',
+    image: '/projects/fisabilillah.jpg?v=2',
     accent: 'white',
     gradient: 'from-[#065F46] via-[#059669] to-[#00C9A7]',
   },
@@ -309,7 +362,7 @@ export const PROJECTS: ProjectItem[] = [
     tags: ['NestJS', 'Next.js', 'Expo', 'PostgreSQL'],
     url: 'https://siryiafront.vercel.app',
     domainLabel: 'siryiafront.vercel.app',
-    image: '/projects/siryia.jpg',
+    image: '/projects/siryia.jpg?v=3',
     accent: 'white',
     gradient: 'from-[#2563EB] via-[#4F46E5] to-[#2C7BE5]',
   },
@@ -324,7 +377,7 @@ export const PROJECTS: ProjectItem[] = [
     tags: ['Next.js', 'MongoDB', 'Cloudinary'],
     url: 'https://www.ekr-agrovision.com/',
     domainLabel: 'ekr-agrovision.com',
-    image: '/projects/ekr.jpg',
+    image: '/projects/ekr.jpg?v=2',
     accent: 'white',
     gradient: 'from-[#166534] via-[#15803D] to-[#00C9A7]',
   },
@@ -339,7 +392,7 @@ export const PROJECTS: ProjectItem[] = [
     tags: ['Microservices', 'SSO', 'RAG IA', 'DevOps'],
     url: 'https://nbbcsolution.com',
     domainLabel: 'nbbcsolution.com',
-    image: '/projects/nbbc.jpg',
+    image: '/projects/nbbc.jpg?v=2',
     accent: 'white',
     gradient: 'from-[#0F172A] via-[#1E3A8A] to-[#2C7BE5]',
   },
@@ -354,24 +407,12 @@ export const PROJECTS: ProjectItem[] = [
     tags: ['iOS', 'Android', 'Mobile UX'],
     url: 'https://dizzitup.com',
     domainLabel: 'dizzitup.com',
-    image: '/projects/dizzitup.jpg',
+    image: '/projects/dizzitup.jpg?v=2',
     accent: 'white',
     gradient: 'from-[#0284C7] via-[#0EA5E9] to-[#00C9A7]',
   },
-  {
-    id: 'bsevent',
-    title: 'Blockchain School Event',
-    subtitle: 'Billetterie, Mobile Money & Crypto',
-    description:
-      'Plateforme événementielle et billetterie en ligne avec paiements Mobile Money, crypto & PayPal, billets PDF et votes.',
-    visitable: false,
-    category: 'fullstack',
-    tags: ['Next.js', 'PostgreSQL', 'Crypto', 'Mobile Money'],
-    accent: 'mint',
-    gradient: 'from-[#1E3A8A] via-[#2C7BE5] to-[#00C9A7]',
-  },
 
-  // Solutions internes / IA & Data (affichées après les plateformes visitables)
+  // Solutions internes / IA & Data
   {
     id: 'auditai',
     title: 'AuditAI',
@@ -407,5 +448,17 @@ export const PROJECTS: ProjectItem[] = [
     tags: ['Python', 'Airflow', 'PostgreSQL', 'MongoDB'],
     accent: 'blue',
     gradient: 'from-[#1D4ED8] to-[#2C7BE5]',
+  },
+  {
+    id: 'bsevent',
+    title: 'Blockchain School Event',
+    subtitle: 'Billetterie, Mobile Money & Crypto',
+    description:
+      'Plateforme événementielle et billetterie en ligne avec paiements Mobile Money, crypto & PayPal, billets PDF et votes.',
+    visitable: false,
+    category: 'fullstack',
+    tags: ['Next.js', 'PostgreSQL', 'Crypto', 'Mobile Money'],
+    accent: 'mint',
+    gradient: 'from-[#1E3A8A] via-[#2C7BE5] to-[#00C9A7]',
   },
 ]
