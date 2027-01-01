@@ -54,18 +54,18 @@ export const MOTION_SCENES: MotionScene[] = [
   {
     id: 'frontend',
     number: '01',
-    badge: 'Frontend & Mobile',
+    badge: 'Frontend & Web',
     title: 'Interfaces web modernes & apps mobiles',
     description:
-      "Développement d'applications rapides, responsives et immersives avec React, Next.js, TypeScript, Tailwind CSS, Three.js et Expo.",
+      "Développement d'applications et sites web rapides et responsives avec HTML5, CSS3, JavaScript, TypeScript, React, Next.js, Tailwind CSS et Expo.",
   },
   {
     id: 'design',
     number: '02',
-    badge: 'Design & UI / 3D',
-    title: 'Maquettes UI, visuels & rendu 3D',
+    badge: 'Design, CMS & 3D',
+    title: 'Maquettes UI, WordPress & rendu 3D',
     description:
-      "Création d'identités visuelles, maquettes interactives sur Figma, retouches et compositions graphiques sur Photoshop et expériences 3D web.",
+      "Maquettage UI/UX sur Figma, retouche visuelle sur Adobe Photoshop, conception de sites WordPress et expériences 3D web avec Three.js.",
   },
   {
     id: 'backend',
@@ -96,7 +96,28 @@ export const MOTION_SCENES: MotionScene[] = [
 const DEVICON = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons'
 
 export const TECH_STACK: TechItem[] = [
-  // Frontend & Mobile
+  // Frontend & Web
+  {
+    id: 'html5',
+    name: 'HTML5',
+    category: 'frontend',
+    iconUrl: `${DEVICON}/html5/html5-original.svg`,
+    level: 'Structure Web',
+  },
+  {
+    id: 'css3',
+    name: 'CSS3',
+    category: 'frontend',
+    iconUrl: `${DEVICON}/css3/css3-original.svg`,
+    level: 'Styles & Layout',
+  },
+  {
+    id: 'javascript',
+    name: 'JavaScript',
+    category: 'frontend',
+    iconUrl: `${DEVICON}/javascript/javascript-original.svg`,
+    level: 'ES6+ & Web',
+  },
   {
     id: 'react',
     name: 'React',
@@ -118,35 +139,35 @@ export const TECH_STACK: TechItem[] = [
     iconUrl: `${DEVICON}/typescript/typescript-original.svg`,
     level: 'Typage fort',
   },
-  {
-    id: 'tailwind',
-    name: 'Tailwind CSS',
-    category: 'frontend',
-    iconUrl: `${DEVICON}/tailwindcss/tailwindcss-original.svg`,
-    level: 'Design System',
-  },
-  {
-    id: 'expo',
-    name: 'Expo / Mobile',
-    category: 'frontend',
-    iconUrl: `${DEVICON}/react/react-original.svg`,
-    level: 'iOS & Android',
-  },
 
-  // Design & UI / 3D (Photoshop & Figma inclus!)
+  // Design, CMS & 3D (Figma, Photoshop, WordPress, Tailwind, Three.js)
   {
     id: 'figma',
     name: 'Figma',
     category: 'design',
     iconUrl: `${DEVICON}/figma/figma-original.svg`,
-    level: 'UI / UX Design',
+    level: 'Maquettage UI/UX',
   },
   {
     id: 'photoshop',
     name: 'Photoshop',
     category: 'design',
     iconUrl: `${DEVICON}/photoshop/photoshop-original.svg`,
-    level: 'Visuels & Retouche',
+    level: 'Retouche Visuelle',
+  },
+  {
+    id: 'wordpress',
+    name: 'WordPress',
+    category: 'design',
+    iconUrl: `${DEVICON}/wordpress/wordpress-plain.svg`,
+    level: 'Sites & CMS',
+  },
+  {
+    id: 'tailwind-ui',
+    name: 'Tailwind CSS',
+    category: 'design',
+    iconUrl: `${DEVICON}/tailwindcss/tailwindcss-original.svg`,
+    level: 'Design System',
   },
   {
     id: 'threejs',
@@ -154,13 +175,6 @@ export const TECH_STACK: TechItem[] = [
     category: 'design',
     iconUrl: `${DEVICON}/threejs/threejs-original.svg`,
     level: 'Expériences 3D',
-  },
-  {
-    id: 'tailwind-ui',
-    name: 'Tailwind UI',
-    category: 'design',
-    iconUrl: `${DEVICON}/tailwindcss/tailwindcss-original.svg`,
-    level: 'Systèmes UI',
   },
 
   // Backend & APIs
