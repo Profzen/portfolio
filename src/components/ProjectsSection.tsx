@@ -100,7 +100,7 @@ export function ProjectsSection() {
             <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-ink">
               Projets &amp; Plateformes
             </h2>
-            <span className="text-sm sm:text-base font-semibold text-accent">( 03 )</span>
+            <span className="shrink-0 whitespace-nowrap text-sm sm:text-base font-semibold text-accent">( 03 )</span>
           </div>
         </Reveal>
 

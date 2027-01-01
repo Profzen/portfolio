@@ -68,7 +68,7 @@ export function Tilt3DCard({
   }
 
   return (
-    <div style={{ perspective: 1200 }} className="h-full">
+    <div style={{ perspective: 1200 }} className="h-full w-full">
       <motion.div
         ref={ref}
         onMouseMove={handleMouseMove}
@@ -80,7 +80,7 @@ export function Tilt3DCard({
         }}
         whileHover={{ y: -5 }}
         transition={{ type: 'spring', stiffness: 280, damping: 24 }}
-        className={`relative h-full ${className}`}
+        className={`relative h-full w-full ${className}`}
       >
         {children}
         {glare && (
@@ -110,23 +110,23 @@ interface RevealProps extends HTMLMotionProps<'div'> {
 export function Reveal({
   children,
   delay = 0,
-  yOffset = 34,
+  yOffset = 30,
   className = '',
   ...rest
 }: RevealProps) {
   return (
-    <div style={{ perspective: 1200 }}>
+    <div style={{ perspective: 1200 }} className={className}>
       <motion.div
-        initial={{ opacity: 0, y: yOffset, rotateX: 9, scale: 0.98 }}
+        initial={{ opacity: 0, y: yOffset, rotateX: 8, scale: 0.98 }}
         whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
-        viewport={{ once: true, amount: 0.14 }}
+        viewport={{ once: true, amount: 0.12 }}
         transition={{
-          duration: 0.7,
+          duration: 0.65,
           delay,
           ease: [0.22, 1, 0.36, 1],
         }}
         style={{ transformOrigin: '50% 100%' }}
-        className={className}
+        className="w-full"
         {...rest}
       >
         {children}

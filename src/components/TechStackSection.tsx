@@ -13,74 +13,76 @@ function Orbit3DShowcase({ items }: { items: TechItem[] }) {
 
   return (
     <div
-      className="relative flex h-[380px] sm:h-[440px] w-full items-center justify-center"
+      className="relative flex h-[280px] sm:h-[360px] lg:h-[430px] w-full items-center justify-center overflow-hidden"
       style={{ perspective: 1200 }}
     >
-      {/* Warm Vermilion Orange central core glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute h-48 w-48 rounded-full bg-[#FE4300]/30 blur-3xl"
-      />
+      <div className="relative flex items-center justify-center scale-[0.62] sm:scale-[0.8] md:scale-[0.92] lg:scale-100">
+        {/* Warm Vermilion Orange central core glow */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute h-48 w-48 rounded-full bg-[#FE4300]/30 blur-3xl"
+        />
 
-      {/* Tilted 3D orbital rings */}
-      <motion.div
-        aria-hidden="true"
-        animate={{ rotateZ: 360 }}
-        transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}
-        className="pointer-events-none absolute h-[320px] w-[320px] sm:h-[390px] sm:w-[390px] rounded-full border border-white/15"
-        style={{ transform: 'rotateX(72deg) rotateY(-10deg)' }}
-      />
-      <motion.div
-        aria-hidden="true"
-        animate={{ rotateZ: -360 }}
-        transition={{ duration: 32, repeat: Infinity, ease: 'linear' }}
-        className="pointer-events-none absolute h-[360px] w-[360px] sm:h-[440px] sm:w-[440px] rounded-full border border-[#FE4300]/35 border-dashed"
-        style={{ transform: 'rotateX(75deg) rotateY(12deg)' }}
-      />
+        {/* Tilted 3D orbital rings */}
+        <motion.div
+          aria-hidden="true"
+          animate={{ rotateZ: 360 }}
+          transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}
+          className="pointer-events-none absolute h-[370px] w-[370px] rounded-full border border-white/15"
+          style={{ transform: 'rotateX(72deg) rotateY(-10deg)' }}
+        />
+        <motion.div
+          aria-hidden="true"
+          animate={{ rotateZ: -360 }}
+          transition={{ duration: 32, repeat: Infinity, ease: 'linear' }}
+          className="pointer-events-none absolute h-[420px] w-[420px] rounded-full border border-[#FE4300]/35 border-dashed"
+          style={{ transform: 'rotateX(75deg) rotateY(12deg)' }}
+        />
 
-      {/* True 3D rotating cylinder with 2x LARGER tech icon cards */}
-      <motion.div
-        animate={{ rotateY: [0, 360] }}
-        transition={{ duration: 22, repeat: Infinity, ease: 'linear' }}
-        style={{
-          transformStyle: 'preserve-3d',
-          position: 'absolute',
-          width: 0,
-          height: 0,
-        }}
-      >
-        {items.map((tech, idx) => {
-          const angle = (360 / count) * idx
-          return (
-            <div
-              key={tech.id}
-              style={{
-                position: 'absolute',
-                left: -74,
-                top: -82,
-                width: 148,
-                height: 164,
-                transform: `rotateY(${angle}deg) translateZ(${radius}px)`,
-                transformStyle: 'preserve-3d',
-              }}
-            >
-              <div className="flex h-full w-full flex-col items-center justify-center rounded-2xl border border-white/15 bg-white/[0.97] p-4 text-center shadow-[0_24px_55px_-12px_rgba(0,0,0,0.65)]">
-                <div className="flex h-20 w-20 items-center justify-center">
-                  <img
-                    src={tech.iconUrl}
-                    alt={tech.name}
-                    className="h-[68px] w-[68px] object-contain"
-                  />
+        {/* True 3D rotating cylinder with 2x LARGER tech icon cards */}
+        <motion.div
+          animate={{ rotateY: [0, 360] }}
+          transition={{ duration: 22, repeat: Infinity, ease: 'linear' }}
+          style={{
+            transformStyle: 'preserve-3d',
+            position: 'absolute',
+            width: 0,
+            height: 0,
+          }}
+        >
+          {items.map((tech, idx) => {
+            const angle = (360 / count) * idx
+            return (
+              <div
+                key={tech.id}
+                style={{
+                  position: 'absolute',
+                  left: -74,
+                  top: -82,
+                  width: 148,
+                  height: 164,
+                  transform: `rotateY(${angle}deg) translateZ(${radius}px)`,
+                  transformStyle: 'preserve-3d',
+                }}
+              >
+                <div className="flex h-full w-full flex-col items-center justify-center rounded-2xl border border-white/15 bg-white/[0.97] p-4 text-center shadow-[0_24px_55px_-12px_rgba(0,0,0,0.65)]">
+                  <div className="flex h-20 w-20 items-center justify-center">
+                    <img
+                      src={tech.iconUrl}
+                      alt={tech.name}
+                      className="h-[68px] w-[68px] object-contain"
+                    />
+                  </div>
+                  <span className="mt-2.5 truncate w-full text-sm font-bold text-ink">
+                    {tech.name}
+                  </span>
+                  <span className="text-[11px] font-medium text-ink-subtle">{tech.level}</span>
                 </div>
-                <span className="mt-2.5 truncate w-full text-sm font-bold text-ink">
-                  {tech.name}
-                </span>
-                <span className="text-[11px] font-medium text-ink-subtle">{tech.level}</span>
               </div>
-            </div>
-          )
-        })}
-      </motion.div>
+            )
+          })}
+        </motion.div>
+      </div>
     </div>
   )
 }
@@ -114,7 +116,7 @@ export function TechStackSection() {
             <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-ink">
               Technologies &amp; Outils utilisés
             </h2>
-            <span className="text-sm sm:text-base font-semibold text-accent">( 02 )</span>
+            <span className="shrink-0 whitespace-nowrap text-sm sm:text-base font-semibold text-accent">( 02 )</span>
           </div>
         </Reveal>
 

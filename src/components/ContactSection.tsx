@@ -32,7 +32,7 @@ export function ContactSection() {
         <Reveal>
           <div className="flex items-baseline justify-between border-b border-ink pb-4">
             <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-ink">Contact</h2>
-            <span className="text-sm sm:text-base font-semibold text-accent">( 04 )</span>
+            <span className="shrink-0 whitespace-nowrap text-sm sm:text-base font-semibold text-accent">( 04 )</span>
           </div>
         </Reveal>
 
