@@ -55,10 +55,10 @@ export function Hero() {
             transition={{ duration: 0.75, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="my-14 lg:my-auto py-4"
           >
-            <h1 className="text-4xl sm:text-5xl xl:text-[3.85rem] font-bold leading-[1.08] tracking-tight text-ink">
+            <h1 className="text-3xl sm:text-5xl xl:text-[3.5rem] font-bold leading-[1.1] tracking-tight text-ink">
               <span className="inline-flex items-center gap-3 flex-wrap">
-                <span>Je suis Abdel-Aziz</span>
-                <span className="animate-wave text-4xl sm:text-5xl" aria-hidden="true">
+                <span>Je suis {PROFILE.fullName}</span>
+                <span className="animate-wave text-3xl sm:text-5xl" aria-hidden="true">
                   👋
                 </span>
               </span>
